@@ -11,7 +11,7 @@ A single-page portfolio and training website for **Karim Khidr (KiMZ)** — AI &
 | Layer | Technology |
 |-------|-----------|
 | **Frontend** | HTML, CSS, vanilla JavaScript — no frameworks, no required build step |
-| **Design** | Clark-inspired single-page layout (Colorlib, CC BY 3.0) |
+| **Design** | Cinematic gold-on-charcoal glassmorphism system — homepage: `css/kimz.css` + `js/kimz.js`; Clark/Colorlib (CC BY 3.0) retained for blog & privacy subpages |
 | **Hosting** | Azure Static Web Apps (Free tier) |
 | **Source** | GitHub (public repo) |
 | **Domain** | kimz.dev (planned) |
@@ -21,21 +21,20 @@ A single-page portfolio and training website for **Karim Khidr (KiMZ)** — AI &
 
 ## Features
 
-- 🎯 **Hero Slider** — 3 auto-rotating slides with background images, dot navigation, pause on hover/focus
-- 👤 **About** — Bio, stats counters, personal info
-- 📋 **Resume** — Career timeline (3 Microsoft roles + prior experience + education)
-- 🎓 **Courses** — 6 service cards with custom SVG icons
-- 📊 **Skills** — Evidence-based skill labels (no arbitrary percentages)
-- 🚀 **Projects** — 6 project showcase cards
-- ✍️ **Blog** — Preview cards + standalone blog page
-- 📬 **Contact** — Expanded form with 8 enquiry categories (mailto handler)
-- 🌐 **Bilingual** — Full EN/AR toggle with RTL support
-- ⚡ **Performance** — Optimized WebP images, lazy loading, no dependencies
-- ♿ **Accessibility** — Skip-to-content, `:focus-visible`, `prefers-reduced-motion`, ARIA attributes, progressive enhancement
+- 🎬 **Cinematic Hero** — Glassmorphism "at a glance" stat panel, animated warm ember motif, gradient headline
+- 👤 **About** — Bio with a single circular amber-framed photo placeholder + experience counter
+- 🗓️ **Experience** — Two-column timeline: career (Microsoft, Orange, Alexandria) + education & research (MSc First-Class, certifications, Warshet KiMZ)
+- 🎓 **Training** — Curated preview of real delivered programmes (AI, AI security, cyber, schools, train-the-trainer) + custom-programme CTA
+- 📊 **Skills** — Evidence-based levels with animated proficiency bars
+- 🛤️ **Pathways** — Dedicated entry points for Students, Universities, and Organisations
+- ✅ **Why Learn With Karim** — 4 evidence-backed credibility pillars
+- 📬 **Contact** — Accessible custom dropdown (8 enquiry categories) + branded contact links
+- 🌐 **Bilingual** — Full EN/AR toggle with RTL mirroring (localStorage-persisted)
+- ⚡ **Performance** — No frameworks, no build step, Google Fonts only
+- ♿ **Accessibility** — Skip link, `:focus-visible`, `prefers-reduced-motion`, ARIA, accessible custom select
 - 🔒 **Security** — Security headers (X-Content-Type-Options, X-Frame-Options, Permissions-Policy, Referrer-Policy)
 - 🧭 **SEO** — Sitemap, robots.txt, structured data, canonical URLs, OG/Twitter meta
-- 🛤️ **Audience Pathways** — Dedicated entry points for Students, Universities, and Organisations
-- ✅ **Credibility** — "Why Learn With Karim" section with 4 evidence-backed pillars
+- ✍️ **Blog** — Standalone blog page (`blog.html`)
 
 ## Brand Palette
 
@@ -63,9 +62,11 @@ kimz-dev/
 ├── sitemap.xml                # XML sitemap (3 URLs)
 ├── site.webmanifest           # PWA manifest
 ├── css/
-│   └── clark.css              # Full design system (~20KB)
+│   ├── kimz.css              # Homepage design system — cinematic gold glassmorphism
+│   └── clark.css             # Legacy system (blog, privacy, 404)
 ├── js/
-│   └── clark.js               # Slider, i18n, animations, a11y (~13KB)
+│   ├── kimz.js               # Homepage: nav, reveal, i18n, custom select, embers
+│   └── clark.js              # Legacy: slider, i18n, a11y (blog, privacy, 404)
 ├── assets/
 │   └── img/
 │       └── optimized/         # WebP + PNG fallbacks (production-ready)

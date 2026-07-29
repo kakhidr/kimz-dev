@@ -238,4 +238,4 @@ staticwebapp.config.json    (<1KB)  — Azure SWA config + security headers
 - YouTube: https://youtube.com/@warshetkimz
 - Instagram: https://instagram.com/warshetkimz
 - LinkedIn: https://linkedin.com/in/karim-khidr-39a57123
-- Email: kkhidr@gmail.com
+- Email: kakhidr@outlook.com

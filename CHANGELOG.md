@@ -6,6 +6,28 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.0.0] — 2026-07-29
+
+### Changed
+- **Homepage completely redesigned** on a new cinematic gold-on-charcoal glassmorphism system, matching the polished DCSH/isdigital brand sites while honouring the KiMZ identity (amber `#D89D2A` on charcoal `#1A1A1A`, Poppins/Cairo).
+- **New design system** — `css/kimz.css` (glass + soft-neu surfaces, scroll-reveal, animated ember-glow hero, skill bars, timeline, custom cross-browser dropdown, RTL, reduced-motion) and `js/kimz.js` (sticky nav, mobile menu, one-time IntersectionObserver reveal, EN/AR i18n with localStorage, accessible custom `<select>`, count-up, ember canvas). `index.html` rebuilt on this system.
+- **Sections** — Hero (glass "at a glance" stat panel + ember motif) · About · Experience (two-column career + education timeline) · Training (curated real-programme preview) · Why-learn (4 pillars) · Skills (evidence-based bars) · Pathways · Contact · Footer.
+- **Contact email** updated to `kakhidr@outlook.com` across the site (homepage, footer, form messages, blog & privacy pages).
+
+### Added
+- **Single photo placeholder** — one circular amber-framed portrait slot in About (ready to drop in a real photo).
+- **Ember canvas** — subtle warm rising-ember hero motif (reduced-motion aware).
+- **Branded social icons** — YouTube, Instagram, LinkedIn, Email.
+
+### Removed
+- Homepage **hero image slider**, **Projects showcase**, and **Blog preview** section (Blog remains as `blog.html`) — replaced by a focused, content-forward single-page flow.
+
+### Notes
+- `clark.css` / `clark.js` retained for `blog.html`, `privacy.html`, `404.html` (to be ported to the new system in a future pass).
+- Verified with Playwright: 0 console errors, 0 request failures, no horizontal overflow (LTR + RTL, 360–1280px), single H1, no heading skips, no broken anchors, accessible custom dropdown, reduced-motion safe.
+
+---
+
 ## [2.1.0] — 2026-06-19
 
 ### Added
