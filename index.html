@@ -126,14 +126,11 @@
 <section class="about section-tint" id="about">
   <div class="container">
     <div class="about-photo reveal">
-      <!-- Single photo placeholder — drop your portrait in here:
-           replace the .inner block with: <img src="assets/img/optimized/your-photo.webp" alt="Karim Khidr"> -->
       <div class="frame" aria-hidden="true"></div>
-      <div class="inner">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
-        <span class="ph-text">Your photo here</span>
-        <span class="ph-sub">circular · amber frame · warm night portrait</span>
-      </div>
+      <picture>
+        <source srcset="assets/img/optimized/karim-portrait.webp" type="image/webp">
+        <img src="assets/img/optimized/karim-portrait.jpg" width="700" height="933" alt="Karim Khidr — KiMZ" loading="lazy" decoding="async">
+      </picture>
       <div class="about-badge">
         <div class="n" data-count="20">20<small>+</small></div>
         <span class="l" data-i18n="about.badgel">Years in tech</span>
@@ -165,20 +162,21 @@
       <div class="tl-col reveal">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span data-i18n="exp.roles">Career</span></h3>
         <div class="timeline">
-          <div class="tl-item"><div class="when">2024 — Present</div><div class="role">Senior Service Engineer</div><div class="org">Microsoft</div><div class="note">Cloud operations, incident leadership, and AI-assisted automation.</div></div>
-          <div class="tl-item"><div class="when">2020 — 2024</div><div class="role">Service Engineer II</div><div class="org">Microsoft</div><div class="note">Advanced service engineering, incident triage, and monitoring design.</div></div>
-          <div class="tl-item"><div class="when">2017 — 2020</div><div class="role">Service Engineer</div><div class="org">Microsoft</div><div class="note">Operational reliability and cross-team coordination.</div></div>
-          <div class="tl-item"><div class="when">2007 — 2017</div><div class="role">Operational Engineer</div><div class="org">Orange Business Services</div><div class="note">Network and service operations at scale.</div></div>
-          <div class="tl-item"><div class="when">2005 — 2007</div><div class="role">Technical Instructor</div><div class="org">Alexandria University</div><div class="note">Where the passion for teaching began.</div></div>
+          <div class="tl-item"><div class="when">2024 — Present</div><div class="role">Senior Service Engineer</div><div class="org">Microsoft</div><div class="note">Keeping cloud services reliable at scale, leading incidents when the stakes are highest, and letting AI absorb the repetitive work.</div></div>
+          <div class="tl-item"><div class="when">2020 — 2024</div><div class="role">Service Engineer II</div><div class="org">Microsoft</div><div class="note">Deep service-engineering years — sharpening incident response and building monitoring that flags trouble before anyone feels it.</div></div>
+          <div class="tl-item"><div class="when">2017 — 2020</div><div class="role">Service Engineer</div><div class="org">Microsoft</div><div class="note">Where operational reliability became instinct — keeping systems steady when thousands of people depend on them.</div></div>
+          <div class="tl-item"><div class="when">2007 — 2017</div><div class="role">Operational Engineer</div><div class="org">Orange Business Services</div><div class="note">A decade running networks and services that simply had to stay up — the grounding that still shapes how I think about resilience.</div></div>
+          <div class="tl-item"><div class="when">2005 — 2007</div><div class="role">Technical Instructor</div><div class="org">Alexandria University</div><div class="note">My first role, and the one that set the tone — I discovered I love making complex ideas finally click.</div></div>
         </div>
       </div>
       <div class="tl-col reveal d1">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 2.7 3 6 3s6-2 6-3v-5"/></svg><span data-i18n="exp.edu">Education &amp; Research</span></h3>
         <div class="timeline">
-          <div class="tl-item"><div class="when">2023</div><div class="role">MSc Cybersecurity, Trust &amp; Privacy</div><div class="org">University of Bedfordshire, UK</div><div class="note">First-Class Honours · 82% overall · Dissertation 91% — Adversarial ML in Intrusion Detection.</div></div>
-          <div class="tl-item"><div class="when">2005</div><div class="role">BEng Electronics &amp; Communications</div><div class="org">Alexandria University</div><div class="note">Engineering foundations.</div></div>
-          <div class="tl-item"><div class="when">Certifications</div><div class="role">ITIL V3 · Microsoft Hackathon 2024</div><div class="org">Foundation · Service Strategy · Operation · CSI</div></div>
-          <div class="tl-item"><div class="when">2020 — Present</div><div class="role">Warshet KiMZ — Creator</div><div class="org">YouTube · @warshetkimz</div><div class="note">A space to experiment, teach and build in public.</div></div>
+          <div class="tl-item"><div class="when">2023</div><div class="role">MSc Cybersecurity, Trust &amp; Privacy</div><div class="org">University of Bedfordshire, UK</div><div class="note">Graduated First-Class Honours at 82% overall, with a 91% dissertation on adversarial machine learning in intrusion detection.</div></div>
+          <div class="tl-item"><div class="when">2005</div><div class="role">BEng Electronics &amp; Communications</div><div class="org">Alexandria University</div><div class="note">Where the engineering fundamentals took root.</div></div>
+          <div class="tl-item"><div class="when">Certifications</div><div class="role">ITIL Service Management</div><div class="org">Service strategy, operations &amp; continual improvement</div><div class="note">The service-management foundations behind how I keep systems — and teams — running.</div></div>
+          <div class="tl-item"><div class="when">2024</div><div class="role">Microsoft Global Hackathon</div><div class="org">Microsoft</div><div class="note">Building something new with people from across Microsoft — for the joy of solving a hard problem together.</div></div>
+          <div class="tl-item"><div class="when">2020 — Present</div><div class="role">Warshet KiMZ — Creator</div><div class="org">YouTube · @warshetkimz</div><div class="note">My workshop out in the open — a space to experiment, teach, and build in public.</div></div>
         </div>
       </div>
     </div>

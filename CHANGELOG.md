@@ -6,6 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.1.0] — 2026-07-29
+
+### Added
+- **Real portrait** — replaced the circular placeholder in About with a gold-framed portrait card (rounded rectangle matching the KiMZ ring treatment, subtle bottom gradient, "20+ Years in tech" badge on the corner). Photo optimised to WebP (101 KB) with a JPG fallback at 700×933; the card leads the About section on mobile.
+- **Microsoft Global Hackathon** now has its own timeline entry (previously fused onto the ITIL line), balancing the Career and Education columns at five items each.
+
+### Changed
+- **Experience timeline copy** rewritten in a genuine, first-person voice — less CV-like, warmer and more human across every career and education note.
+- **ITIL entry** — dropped the dated "V3" label (now "ITIL Service Management"); the underlying service-management knowledge is unchanged and no ITIL 4/5 claim is implied.
+
+---
+
 ## [3.0.1] — 2026-07-29
 
 ### Fixed
