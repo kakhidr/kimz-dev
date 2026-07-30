@@ -406,7 +406,7 @@ function initContactForm() {
     if (org) body += '\nOrganisation: ' + org;
     body += '\n\n' + message;
 
-    window.location.href = 'mailto:kakhidr@outlook.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    window.location.href = 'mailto:hello.kimzdev@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
 }
 

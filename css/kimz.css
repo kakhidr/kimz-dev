@@ -301,10 +301,19 @@ html[dir="rtl"] .path-card:hover .path-link svg{transform:translateX(-4px)}
 .field input::placeholder,.field textarea::placeholder{color:var(--muted-2)}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(216,157,42,.16)}
 .field textarea{resize:vertical;min-height:120px}
+.form-botcheck{display:none}
+.captcha-field{min-height:78px}
+.h-captcha{max-width:100%;overflow:hidden}
 .form-foot{grid-column:1 / -1;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-.mock-note{font-size:.8rem;color:var(--muted-2)}
+.form-note{font-size:.8rem;color:var(--muted-2)}
+.form-note a{color:var(--gold)}
+.form-note a:hover{text-decoration:underline}
+.contact-form .btn:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}
 .form-status{grid-column:1 / -1;padding:.85rem 1rem;border-radius:var(--r-sm);
   background:var(--gold-soft);color:var(--gold-bright);font-weight:500;font-size:.92rem}
+.form-status[hidden]{display:none}
+.form-status.is-success{background:rgba(55,214,122,.12);color:#7ee9aa;border:1px solid rgba(55,214,122,.28)}
+.form-status.is-error{background:rgba(240,96,96,.12);color:#ffaaaa;border:1px solid rgba(240,96,96,.28)}
 
 /* Custom cross-browser select (ported from DCSH, gold skin) */
 .select{position:relative}
@@ -314,6 +323,7 @@ html[dir="rtl"] .path-card:hover .path-link svg{transform:translateX(-4px)}
   border:1px solid var(--border-strong);background:rgba(0,0,0,.22);color:var(--text);cursor:pointer;
   min-height:48px;transition:border-color .2s,box-shadow .2s}
 .select-btn:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(216,157,42,.16)}
+.select-btn[aria-invalid="true"]{border-color:#f06060;box-shadow:0 0 0 4px rgba(240,96,96,.14)}
 .select[data-open] .select-btn{border-color:var(--gold);box-shadow:0 0 0 4px rgba(216,157,42,.16)}
 .select-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .select-value.is-placeholder{color:var(--muted-2)}

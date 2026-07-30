@@ -17,7 +17,7 @@ A single-page portfolio and training website for **Karim Khidr (KiMZ)** — AI &
 | **Domain** | kimz.dev (planned) |
 | **i18n** | Bilingual EN/AR toggle (localStorage-persisted) |
 | **SEO** | Structured data (JSON-LD), Open Graph, Twitter Cards |
-| **External** | Google Fonts (runtime CDN dependency) |
+| **External** | Google Fonts, Web3Forms, and hCaptcha (runtime dependencies) |
 
 ## Features
 
@@ -28,7 +28,7 @@ A single-page portfolio and training website for **Karim Khidr (KiMZ)** — AI &
 - 📊 **Skills** — Evidence-based levels with animated proficiency bars
 - 🛤️ **Pathways** — Dedicated entry points for Students, Universities, and Organisations
 - ✅ **Why Learn With Karim** — 4 evidence-backed credibility pillars
-- 📬 **Contact** — Accessible custom dropdown (8 enquiry categories) + branded contact links
+- 📬 **Contact** — Validated Web3Forms submission, hCaptcha protection, accessible custom dropdown, and email notifications
 - 🌐 **Bilingual** — Full EN/AR toggle with RTL mirroring (localStorage-persisted)
 - ⚡ **Performance** — No frameworks, no build step, Google Fonts only
 - ♿ **Accessibility** — Skip link, `:focus-visible`, `prefers-reduced-motion`, ARIA, accessible custom select
@@ -136,9 +136,11 @@ after factual, confidentiality and quality review.
 
 ## Contact Form
 
-The contact form uses a `mailto:` handler — submitting opens the visitor's email client with a pre-composed message. No data is stored, transmitted to a backend, or processed server-side. A visible notice explains this behaviour to the user.
+The contact form submits securely to Web3Forms and notifies `hello.kimzdev@gmail.com`. It includes browser validation, a required enquiry category, hCaptcha protection, accessible status messages, and explicit success/error handling.
 
-Pathway links (Students, Universities, Organisations) preselect the appropriate enquiry type in the contact form via `data-enquiry` attributes.
+Web3Forms provides 250 monthly submissions and limited submission history on its free plan. Contact-form processing and hCaptcha are disclosed in `privacy.html`.
+
+hCaptcha must also be enabled for the form in the Web3Forms dashboard; otherwise the service will not enforce CAPTCHA verification.
 
 ## Owner Validation Required
 

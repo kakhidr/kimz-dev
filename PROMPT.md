@@ -1,12 +1,13 @@
 # Build Prompt — KiMZ.Dev Website
 
-> **Version:** 2.1 — 19 June 2026  
+> **Version:** 2.2 — 30 July 2026
 > Use this prompt with an AI coding assistant (GitHub Copilot, Claude, ChatGPT, etc.) to recreate or extend this website.
 
 ### Revision History
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.2 | 2026-07-30 | Functional Web3Forms contact form, hCaptcha protection, business Gmail address, privacy wording updated |
 | 2.1 | 2026-06-19 | Repo cleanup, inline handlers removed, hero dots as buttons, SVG hamburger, pause/play, GitHub Actions CI, SWA 404 fix, placeholder policy added |
 | 2.0 | 2026-06-19 | Audience pathways, credibility section, accessibility (skip link, focus-visible, reduced-motion, progressive enhancement), SEO platform files, bilingual expansion, contact form expansion |
 | 1.2 | 2026-06-18 | README + PROMPT documentation added |
@@ -107,7 +108,8 @@ Build me a single-page portfolio and training website with the following specifi
     - Info: Location (Dublin), Email, LinkedIn, YouTube
     - Form: Name, Organisation, Email, Enquiry Type dropdown (8 categories), Message, Submit
     - Enquiry types: General, Training for Myself, University/College Partnership, Corporate Team Training, Guest Lecture, Consulting/Advisory, Content/Media Collaboration, Other
-    - Form uses mailto handler (no backend required)
+    - Form submits to Web3Forms Free and sends notifications to the business inbox
+    - Required browser validation, hCaptcha protection, and accessible success/error messages
     - Visible `<label>` elements above every input
 
 12. **Footer** — Brand "KiMZ.Dev", Arabic tagline, social SVG icons (YouTube, Instagram, LinkedIn, Email), copyright, Colorlib credit, privacy link, employer disclaimer
@@ -143,7 +145,7 @@ Build me a single-page portfolio and training website with the following specifi
 - `sitemap.xml` — All public URLs (index, blog, privacy)
 - `site.webmanifest` — PWA-ready with brand colors and icons
 - `404.html` — Styled custom error page
-- `privacy.html` — Static privacy policy (no cookies, explains Google Fonts + Azure hosting)
+- `privacy.html` — Static privacy policy covering contact-form processing, hCaptcha, Google Fonts, and Azure hosting
 - `staticwebapp.config.json` — Security headers + 404 override
 - Structured data (JSON-LD `ProfessionalService`) in `<head>`
 - Open Graph + Twitter Card meta tags
@@ -238,4 +240,4 @@ staticwebapp.config.json    (<1KB)  — Azure SWA config + security headers
 - YouTube: https://youtube.com/@warshetkimz
 - Instagram: https://instagram.com/warshetkimz
 - LinkedIn: https://linkedin.com/in/karim-khidr-39a57123
-- Email: kakhidr@outlook.com
+- Email: hello.kimzdev@gmail.com

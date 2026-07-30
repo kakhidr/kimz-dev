@@ -6,6 +6,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.2.0] — 2026-07-30
+
+### Added
+- **Functional contact form** using the Web3Forms free service, with email notifications, browser validation, hCaptcha protection, and accessible submission status messages.
+- Stable enquiry-type values and bilingual option labels for future lead classification and automation.
+
+### Changed
+- **Business contact email** updated to `hello.kimzdev@gmail.com` across the homepage, blog, privacy page, and supporting documentation.
+- Privacy wording now discloses Web3Forms and hCaptcha processing.
+
+### Fixed
+- Empty contact forms can no longer report a false success.
+- The custom enquiry dropdown now resets correctly and refreshes its labels after switching language.
+
+---
+
 ## [3.1.0] — 2026-07-29
 
 ### Added

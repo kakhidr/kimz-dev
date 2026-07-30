@@ -344,47 +344,56 @@
       <p class="lede" data-i18n="contact.lede">Tell me about your audience and goals, and I'll come back with a tailored proposal.</p>
       <div class="contact-info">
         <div class="ci-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="contact.loc">Dublin, Ireland · Available remotely</span></div>
-        <div class="ci-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:kakhidr@outlook.com">kakhidr@outlook.com</a></div>
+        <div class="ci-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:hello.kimzdev@gmail.com">hello.kimzdev@gmail.com</a></div>
         <div class="ci-row"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><a href="https://linkedin.com/in/karim-khidr-39a57123" target="_blank" rel="noopener noreferrer">linkedin.com/in/karim-khidr</a></div>
         <div class="ci-row"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg><a href="https://youtube.com/@warshetkimz" target="_blank" rel="noopener noreferrer">youtube.com/@warshetkimz</a></div>
       </div>
     </div>
 
-    <form class="contact-form glass reveal d1" novalidate>
+    <form id="contact-form" class="contact-form glass reveal d1" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="59a37dd6-148f-455e-a1db-99aa99d37dc4">
+      <input type="hidden" name="subject" value="New KiMZ.Dev website enquiry">
+      <input type="hidden" name="from_name" value="KiMZ.Dev Website">
+      <input type="hidden" name="source" value="KiMZ.Dev contact form">
+      <input class="form-botcheck" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
       <div class="field">
         <label for="cf-name" data-i18n="contact.name">Name</label>
-        <input id="cf-name" type="text" required data-i18n-ph="contact.ph.name" placeholder="Your full name">
+        <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required data-i18n-ph="contact.ph.name" placeholder="Your full name">
       </div>
       <div class="field">
         <label for="cf-org" data-i18n="contact.org">Organisation</label>
-        <input id="cf-org" type="text" data-i18n-ph="contact.ph.org" placeholder="University or company">
+        <input id="cf-org" name="organisation" type="text" autocomplete="organization" maxlength="150" data-i18n-ph="contact.ph.org" placeholder="University or company">
       </div>
       <div class="field">
         <label for="cf-email" data-i18n="contact.email">Email</label>
-        <input id="cf-email" type="email" required data-i18n-ph="contact.ph.email" placeholder="you@example.com">
+        <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required data-i18n-ph="contact.ph.email" placeholder="you@example.com">
       </div>
       <div class="field">
         <label for="cf-type" data-i18n="contact.type">Enquiry type</label>
-        <select id="cf-type">
-          <option value="">Select enquiry type</option>
-          <option>University lecture / guest session</option>
-          <option>University curriculum / workshop</option>
-          <option>Corporate team training</option>
-          <option>Executive / leadership AI briefing</option>
-          <option>Schools / youth programme</option>
-          <option>Train-the-trainer</option>
-          <option>Speaking / podcast</option>
-          <option>Something else</option>
+        <select id="cf-type" name="enquiry_type" data-required="true">
+          <option value="" data-i18n="contact.option.placeholder">Select enquiry type</option>
+          <option value="university-lecture" data-i18n="contact.option.lecture">University lecture / guest session</option>
+          <option value="university-workshop" data-i18n="contact.option.workshop">University curriculum / workshop</option>
+          <option value="corporate-training" data-i18n="contact.option.corporate">Corporate team training</option>
+          <option value="executive-briefing" data-i18n="contact.option.executive">Executive / leadership AI briefing</option>
+          <option value="schools-programme" data-i18n="contact.option.schools">Schools / youth programme</option>
+          <option value="train-the-trainer" data-i18n="contact.option.trainer">Train-the-trainer</option>
+          <option value="speaking-podcast" data-i18n="contact.option.speaking">Speaking / podcast</option>
+          <option value="other" data-i18n="contact.option.other">Something else</option>
         </select>
       </div>
       <div class="field full">
         <label for="cf-msg" data-i18n="contact.msg">Your message</label>
-        <textarea id="cf-msg" rows="4" data-i18n-ph="contact.ph.msg" placeholder="Tell me about your audience and goals…"></textarea>
+        <textarea id="cf-msg" name="message" rows="4" minlength="20" maxlength="3000" required data-i18n-ph="contact.ph.msg" placeholder="Tell me about your audience and goals…"></textarea>
+      </div>
+      <div class="field full captcha-field">
+        <div class="h-captcha" data-captcha="true" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2" data-theme="dark"></div>
       </div>
       <div class="form-foot">
         <button type="submit" class="btn btn-primary" data-i18n="contact.send">Send request</button>
-        <span class="mock-note" data-i18n="contact.note">Demo form — no data is sent.</span>
+        <span class="form-note"><span data-i18n="contact.note">Securely sent through Web3Forms.</span> <a href="privacy.html" data-i18n="contact.privacy">Privacy</a></span>
       </div>
+      <div class="form-status" role="status" aria-live="polite" hidden></div>
     </form>
   </div>
 </section>
@@ -416,7 +425,7 @@
           <a class="social-ic" href="https://youtube.com/@warshetkimz" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
           <a class="social-ic" href="https://instagram.com/warshetkimz" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85 0-3.2.01-3.58.07-4.85.15-3.23 1.66-4.77 4.92-4.92C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
           <a class="social-ic" href="https://linkedin.com/in/karim-khidr-39a57123" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
-          <a class="social-ic" href="mailto:kakhidr@outlook.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+          <a class="social-ic" href="mailto:hello.kimzdev@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
         </div>
       </div>
     </div>
@@ -428,5 +437,6 @@
 </footer>
 
 <script src="js/kimz.js"></script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>

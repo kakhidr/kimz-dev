@@ -1,7 +1,7 @@
 /* ============================================================================
    KiMZ.Dev — interactions
    Sticky nav · mobile menu · scroll reveal · EN/AR i18n · custom dropdown
-   · count-up · ember canvas · contact mock · footer year
+   · count-up · ember canvas · contact form · footer year
    All motion is reduced-motion aware.
    ============================================================================ */
 (function () {
@@ -139,10 +139,18 @@
     "contact.loc": "دبلن، أيرلندا · متاح عن بُعد",
     "contact.name": "الاسم", "contact.org": "الجهة / المؤسسة", "contact.email": "البريد الإلكتروني",
     "contact.type": "نوع الاستفسار", "contact.msg": "رسالتك",
-    "contact.send": "إرسال الطلب", "contact.note": "نموذج توضيحي — لن تُرسَل بيانات.",
+    "contact.send": "إرسال الطلب", "contact.note": "يتم الإرسال بأمان عبر Web3Forms.", "contact.privacy": "الخصوصية",
     "contact.ph.name": "اسمك الكامل", "contact.ph.org": "الجامعة أو الشركة",
     "contact.ph.email": "you@example.com", "contact.ph.msg": "أخبرني عن جمهورك وأهدافك…",
-    "contact.ok": "شكرًا لك! هذا نموذج توضيحي — تواصل عبر kakhidr@outlook.com وسأردّ عليك.",
+    "contact.option.placeholder": "اختر نوع الاستفسار",
+    "contact.option.lecture": "محاضرة جامعية / جلسة ضيف",
+    "contact.option.workshop": "منهج جامعي / ورشة عمل",
+    "contact.option.corporate": "تدريب فريق مؤسسي",
+    "contact.option.executive": "إحاطة تنفيذية / قيادية في الذكاء الاصطناعي",
+    "contact.option.schools": "برنامج للمدارس / الشباب",
+    "contact.option.trainer": "تدريب المدرّبين",
+    "contact.option.speaking": "تحدّث / بودكاست",
+    "contact.option.other": "استفسار آخر",
 
     "foot.tag": "مساحة للتجربة والتعلّم.", "foot.explore": "استكشف", "foot.connect": "تواصل",
     "foot.rights": "جميع الحقوق محفوظة.",
@@ -168,8 +176,21 @@
       var key = el.getAttribute("data-i18n-ph");
       el.setAttribute("placeholder", ar ? (AR[key] || el.getAttribute("data-en-ph")) : el.getAttribute("data-en-ph"));
     });
+    document.querySelectorAll(".contact-form select").forEach(function (select) {
+      select.dispatchEvent(new Event("kimz:refresh"));
+    });
+    var captchaWidget = document.querySelector(".h-captcha");
+    if (captchaWidget) {
+      captchaWidget.setAttribute("data-lang", ar ? "ar" : "en");
+      if (window.matchMedia("(max-width: 420px)").matches) {
+        captchaWidget.setAttribute("data-size", "compact");
+      } else {
+        captchaWidget.removeAttribute("data-size");
+      }
+    }
     if (langBtn) langBtn.textContent = ar ? "EN" : "ع";
     try { localStorage.setItem("kimz-lang", lang); } catch (e) {}
+    document.dispatchEvent(new Event("kimz:languagechange"));
   }
   var saved = "en";
   try { saved = localStorage.getItem("kimz-lang") || "en"; } catch (e) {}
@@ -209,6 +230,7 @@
       btn.id = btnId;
       btn.setAttribute("aria-haspopup", "listbox");
       btn.setAttribute("aria-expanded", "false");
+      if (sel.getAttribute("data-required") === "true") btn.setAttribute("aria-required", "true");
       var valueSpan = document.createElement("span");
       valueSpan.className = "select-value";
       btn.appendChild(valueSpan);
@@ -256,6 +278,14 @@
           el.setAttribute("aria-selected", String(s));
         });
       }
+      function syncOptions() {
+        Array.prototype.forEach.call(sel.options, function (option, i) {
+          if (!options[i] || !optEls[i]) return;
+          options[i].label = option.textContent;
+          optEls[i].textContent = option.textContent;
+        });
+        renderValue();
+      }
       function setActive(i) {
         i = Math.max(0, Math.min(optEls.length - 1, i));
         activeIndex = i;
@@ -284,7 +314,6 @@
       function choose(i) {
         sel.selectedIndex = i;
         sel.dispatchEvent(new Event("change", { bubbles: true }));
-        renderValue();
         closeMenu();
       }
 
@@ -320,31 +349,143 @@
       document.addEventListener("click", function (e) {
         if (open && !wrap.contains(e.target)) closeMenu(false);
       });
+      sel.addEventListener("change", function () {
+        btn.removeAttribute("aria-invalid");
+        renderValue();
+      });
+      sel.addEventListener("kimz:refresh", syncOptions);
 
       renderValue();
     }
   })();
 
-  /* ---------- Contact mock submit ---------- */
-  var form = document.querySelector(".contact-form");
+  /* ---------- Contact form ---------- */
+  var form = document.getElementById("contact-form");
   if (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var status = form.querySelector(".form-status");
-      if (!status) {
-        status = document.createElement("div");
-        status.className = "form-status";
-        status.setAttribute("role", "status");
-        form.appendChild(status);
+    var formButton = form.querySelector('button[type="submit"]');
+    var formStatus = form.querySelector(".form-status");
+    var enquirySelect = document.getElementById("cf-type");
+    var captchaWidget = form.querySelector(".h-captcha");
+
+    var contactMessages = {
+      en: {
+        sending: "Sending your request…",
+        success: "Thank you — your request has been sent. I’ll reply as soon as possible.",
+        error: "Your request could not be sent. Please try again or email hello.kimzdev@gmail.com.",
+        validation: "Please complete the required fields.",
+        enquiry: "Please select an enquiry type.",
+        captcha: "Please complete the verification before sending.",
+        captchaUnavailable: "Verification could not load. Please refresh the page or email hello.kimzdev@gmail.com."
+      },
+      ar: {
+        sending: "جارٍ إرسال طلبك…",
+        success: "شكرًا لك — تم إرسال طلبك وسأرد عليك في أقرب وقت ممكن.",
+        error: "تعذّر إرسال طلبك. حاول مرة أخرى أو راسل hello.kimzdev@gmail.com.",
+        validation: "يرجى إكمال الحقول المطلوبة.",
+        enquiry: "يرجى اختيار نوع الاستفسار.",
+        captcha: "يرجى إكمال التحقق قبل الإرسال.",
+        captchaUnavailable: "تعذّر تحميل التحقق. حدّث الصفحة أو راسل hello.kimzdev@gmail.com."
       }
-      var ar = document.documentElement.dir === "rtl";
-      status.textContent = ar ? AR["contact.ok"]
-        : "Thank you! This is a demo form — email kakhidr@outlook.com and I’ll reply personally.";
-      form.reset();
-      form.querySelectorAll(".select").forEach(function (w) {
-        var s = w.querySelector("select"); s.selectedIndex = 0;
-        s.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+
+    function getContactMessage(key) {
+      var lang = document.documentElement.lang === "ar" ? "ar" : "en";
+      return contactMessages[lang][key];
+    }
+
+    function showFormStatus(messageKey, state) {
+      formStatus.dataset.messageKey = messageKey;
+      formStatus.textContent = getContactMessage(messageKey);
+      formStatus.className = "form-status is-" + state;
+      formStatus.hidden = false;
+    }
+
+    function setSubmitting(submitting) {
+      formButton.disabled = submitting;
+      formButton.setAttribute("aria-busy", String(submitting));
+      formButton.textContent = submitting
+        ? getContactMessage("sending")
+        : (document.documentElement.lang === "ar" ? AR["contact.send"] : formButton.getAttribute("data-en"));
+    }
+
+    function refreshCaptchaWidget() {
+      if (!captchaWidget || !captchaWidget.querySelector("iframe") || !window.hcaptcha) return;
+      window.hcaptcha.remove();
+      window.hcaptcha.render(captchaWidget, {
+        sitekey: captchaWidget.getAttribute("data-sitekey"),
+        theme: captchaWidget.getAttribute("data-theme") || "light",
+        size: captchaWidget.getAttribute("data-size") || "normal",
+        hl: captchaWidget.getAttribute("data-lang") || "en"
       });
+    }
+
+    form.addEventListener("invalid", function () {
+      showFormStatus("validation", "error");
+    }, true);
+
+    document.addEventListener("kimz:languagechange", function () {
+      if (!formStatus.hidden && formStatus.dataset.messageKey) {
+        formStatus.textContent = getContactMessage(formStatus.dataset.messageKey);
+      }
+      if (formButton.disabled) setSubmitting(true);
+      refreshCaptchaWidget();
+    });
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      formStatus.hidden = true;
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        showFormStatus("validation", "error");
+        return;
+      }
+
+      if (!enquirySelect.value) {
+        var selectButton = form.querySelector(".select-btn");
+        selectButton.setAttribute("aria-invalid", "true");
+        selectButton.focus();
+        showFormStatus("enquiry", "error");
+        return;
+      }
+
+      var captchaResponse = form.querySelector('textarea[name="h-captcha-response"]');
+      if (!captchaResponse) {
+        showFormStatus("captchaUnavailable", "error");
+        return;
+      }
+      if (!captchaResponse.value.trim()) {
+        showFormStatus("captcha", "error");
+        return;
+      }
+
+      setSubmitting(true);
+      var payload = new FormData(form);
+      payload.set("language", document.documentElement.lang);
+      payload.set("page_url", window.location.href);
+
+      try {
+        var response = await fetch(form.action, {
+          method: "POST",
+          body: payload,
+          headers: { Accept: "application/json" }
+        });
+        var result = await response.json();
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "Web3Forms rejected the submission.");
+        }
+
+        form.reset();
+        enquirySelect.dispatchEvent(new Event("change", { bubbles: true }));
+        if (window.hcaptcha && typeof window.hcaptcha.reset === "function") window.hcaptcha.reset();
+        showFormStatus("success", "success");
+      } catch (error) {
+        console.error("Contact form submission failed:", error);
+        if (window.hcaptcha && typeof window.hcaptcha.reset === "function") window.hcaptcha.reset();
+        showFormStatus("error", "error");
+      } finally {
+        setSubmitting(false);
+      }
     });
   }
 
