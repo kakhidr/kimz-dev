@@ -26,7 +26,6 @@ jobs:
           app_location: "/"
           output_location: ""
           skip_app_build: true
-          skip_api_build: true
 
       - name: Token not set yet
         if: ${{ env.SWA_TOKEN == '' }}
