@@ -78,7 +78,7 @@
   /* ---------- EN / AR i18n ---------- */
   var AR = {
     "nav.home": "الرئيسية", "nav.about": "نبذة", "nav.experience": "الخبرة", "nav.training": "التدريب",
-    "nav.skills": "المهارات", "nav.contact": "تواصل", "nav.cta": "احجز جلسة",
+    "nav.skills": "المهارات", "nav.blog": "المدونة", "nav.contact": "تواصل", "nav.cta": "احجز جلسة",
 
     "hero.eyebrow": "كريم خضر · مدرّب الذكاء الاصطناعي والأمن السيبراني",
     "hero.h1a": "أُبسّط التقنيات المعقّدة إلى", "hero.h1b": "مهارات عمليّة",

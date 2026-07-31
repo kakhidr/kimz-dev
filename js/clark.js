@@ -19,7 +19,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 // ─── Internationalisation ───
 const translations = {
   en: {
-    nav: { home: 'Home', about: 'About', resume: 'Resume', courses: 'Courses', skills: 'Skills', projects: 'Projects', blog: 'Blog', contact: 'Contact' },
+    nav: { home: 'Home', about: 'About', experience: 'Experience', training: 'Training', resume: 'Resume', courses: 'Courses', skills: 'Skills', projects: 'Projects', blog: 'Blog', contact: 'Contact' },
     hero: [
       { sub: 'مرحباً · Hello!', h1: "I'm <span class='highlight'>Karim Khidr</span>", h2: 'AI & Cybersecurity Trainer · Senior Engineer', tagline: 'ورشة كيمز — مساحة للتجربة والتعلّم', btn1: 'Explore Courses', btn2: 'Watch on YouTube' },
       { sub: 'Train with confidence', h1: "Learn. Build. <span class='highlight'>Secure.</span>", h2: 'Practical AI & Cybersecurity training from 20+ years of production experience', tagline: '', btn1: 'View Courses', btn2: 'About Me' },
@@ -38,7 +38,7 @@ const translations = {
     footer: { copy: '© 2026 KiMZ. All rights reserved.', credit: 'Design inspired by Colorlib', disclaimer: 'Views and content on this website are personal and do not represent or imply endorsement by current or former employers.' }
   },
   ar: {
-    nav: { home: 'الرئيسية', about: 'عني', resume: 'السيرة', courses: 'الدورات', skills: 'المهارات', projects: 'المشاريع', blog: 'المدونة', contact: 'تواصل' },
+    nav: { home: 'الرئيسية', about: 'عني', experience: 'الخبرة', training: 'التدريب', resume: 'السيرة', courses: 'الدورات', skills: 'المهارات', projects: 'المشاريع', blog: 'المدونة', contact: 'تواصل' },
     hero: [
       { sub: 'مرحباً · Hello!', h1: "أنا <span class='highlight'>كريم خضر</span>", h2: 'مدرب ذكاء اصطناعي وأمن سيبراني · مهندس أول', tagline: 'ورشة كيمز — مساحة للتجربة والتعلّم', btn1: 'استكشف الدورات', btn2: 'شاهد على يوتيوب' },
       { sub: 'تدرّب بثقة', h1: "تعلّم. ابنِ. <span class='highlight'>أمِّن.</span>", h2: 'تدريب عملي في الذكاء الاصطناعي والأمن السيبراني من خبرة +٢٠ سنة', tagline: '', btn1: 'الدورات', btn2: 'عني' },

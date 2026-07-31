@@ -52,14 +52,16 @@ A single-page portfolio and training website for **Karim Khidr (KiMZ)** — AI &
 ```
 kimz-dev/
 ├── index.html                 # Main single-page site
-├── blog.html                  # Standalone blog listing
+├── blog.html                  # Blog listing (links to articles in blog/)
+├── blog/                      # Blog articles — one static HTML file per post
+│   └── ai-assisted-workflows.html
 ├── privacy.html               # Privacy policy
 ├── 404.html                   # Custom error page
 ├── favicon.svg                # SVG favicon (amber K on charcoal)
 ├── favicon.ico                # ICO multi-size (16/32/48px)
 ├── apple-touch-icon.png       # iOS bookmark icon (180px)
 ├── robots.txt                 # Search engine crawl directives
-├── sitemap.xml                # XML sitemap (3 URLs)
+├── sitemap.xml                # XML sitemap (4 URLs)
 ├── site.webmanifest           # PWA manifest
 ├── css/
 │   ├── kimz.css              # Homepage design system — cinematic gold glassmorphism
@@ -86,6 +88,62 @@ kimz-dev/
 
 > **Note:** Legacy files (old multi-page HTML, `css/style.css`, `js/main.js`) were removed in v2.1.
 > Git history retains them if needed for reference.
+
+## Blog
+
+The blog is plain static HTML — no build step, no database, no cost. The listing lives in
+`blog.html`; each article is a standalone file in `blog/` styled by the `.post` rules in `css/clark.css`.
+
+**To add a new post:**
+
+1. Copy `blog/ai-assisted-workflows.html` to `blog/<your-slug>.html`.
+2. Update the `<title>`, `<meta name="description">`, `<link rel="canonical">`, the Open Graph
+   tags, and the JSON-LD `headline` / `datePublished`.
+3. Replace the `<h1>`, the `.post-meta` line (date · reading time · tags) and the `.post-body`
+   content. Write normal HTML (`<h2>`, `<p>`, `<ul>`, `<blockquote>`) — no classes needed.
+4. In `blog.html`, copy the first `.blog-card` (the linked one) and update its title, meta and
+   `href` to point at your new file. Remove a `.is-soon` placeholder if you like.
+5. Commit and push — GitHub Actions deploys automatically.
+
+Article bodies are English for now; the nav/footer chrome stays bilingual (EN/AR) via `js/clark.js`.
+Keep `dir="ltr"` on the `<article>` so switching to Arabic only re-flows the chrome, not the prose.
+
+### Adding media to a post
+
+Posts are plain HTML, so links, images, video embeds and downloadable files all work — no
+plugins, no cost. Drop these inside the `.post-body`; styling (responsive sizing, rounded
+corners, 16:9 video) is handled by the `.post-*` rules in `css/clark.css`.
+
+**Link:**
+```html
+<a href="https://example.com" target="_blank" rel="noopener noreferrer">link text</a>
+```
+
+**Image (put the file in `assets/img/blog/`):**
+```html
+<figure>
+  <img src="../assets/img/blog/my-photo.jpg" alt="What the image shows"
+       loading="lazy" width="1200" height="675">
+  <figcaption>Optional caption.</figcaption>
+</figure>
+```
+
+**Embedded YouTube video** (responsive 16:9; `-nocookie` is the privacy-friendly domain):
+```html
+<div class="post-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+          title="Video title" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+</div>
+```
+Replace `VIDEO_ID` with the part after `watch?v=` in the video URL.
+> If you embed videos, add a one-line YouTube-embed note to `privacy.html` (embeds can set cookies).
+
+**Downloadable file (e.g. a PDF in `assets/`):**
+```html
+<a href="../assets/slides.pdf" download>Download the slides (PDF)</a>
+```
 
 ## Deployment
 
