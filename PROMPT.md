@@ -1,12 +1,13 @@
 # Build Prompt — KiMZ.Dev Website
 
-> **Version:** 2.2 — 30 July 2026
+> **Version:** 2.3 — 31 July 2026
 > Use this prompt with an AI coding assistant (GitHub Copilot, Claude, ChatGPT, etc.) to recreate or extend this website.
 
 ### Revision History
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.3 | 2026-07-31 | Functional blog (first article + reusable template in `blog/`), homepage Blog nav/footer links, post media support (images, figures, inline SVG, 16:9 YouTube embeds), blog nav/language bug fixes |
 | 2.2 | 2026-07-30 | Functional Web3Forms contact form, hCaptcha protection, business Gmail address, privacy wording updated |
 | 2.1 | 2026-06-19 | Repo cleanup, inline handlers removed, hero dots as buttons, SVG hamburger, pause/play, GitHub Actions CI, SWA 404 fix, placeholder policy added |
 | 2.0 | 2026-06-19 | Audience pathways, credibility section, accessibility (skip link, focus-visible, reduced-motion, progressive enhancement), SEO platform files, bilingual expansion, contact form expansion |
@@ -162,15 +163,16 @@ Build me a single-page portfolio and training website with the following specifi
 - **Counter:** Animates from 0 to target number on scroll
 - **Section headings:** Large background text (`.big-text`) behind section title, `user-select: none`
 
-### Standalone Blog Page (`blog.html`)
+### Blog (`blog.html` + `blog/`)
 
-- Same navbar (links back to `index.html#section`)
-- Same Clark design system (clark.css + clark.js)
-- Section heading with big-text background
-- Blog cards with SVG icons (same style as main page)
-- 4 articles (Coming Soon placeholders)
-- Subscribe CTA replaced with "Follow on LinkedIn / Subscribe on YouTube" links
-- Same footer with disclaimer
+- Same navbar (links back to `index.html#section`) and Clark design system (clark.css + clark.js)
+- Section heading with big-text background; blog cards with SVG icons (same style as main page)
+- `blog.html` is the **listing**: one linked article card plus "coming soon" placeholders
+- Each article is a **standalone HTML file in `blog/`** (e.g. `blog/ai-assisted-workflows.html`), styled by the `.post-*` prose rules in `clark.css`, with full meta / Open Graph / JSON-LD and a `dir="ltr"` body so the AR toggle only re-flows the nav/footer chrome, not the English prose
+- The first article doubles as a **reusable template** — copy it to a new slug, update the meta and body, then add a linked card in `blog.html`
+- **Media support** (no build step, no cost): links, images via `<figure>`/`<figcaption>`, inline SVG diagrams, and responsive 16:9 YouTube embeds (`.post-embed`); post images live in `assets/img/blog/`
+- **Homepage discoverability** — a Blog link in both the navbar and footer (bilingual EN/AR)
+- Subscribe CTA replaced with "Follow on LinkedIn / Subscribe on YouTube" links; same footer with disclaimer
 
 ### Favicon
 
@@ -222,8 +224,9 @@ invent or publish missing content.
 ## File Output Expected
 
 ```
-index.html                  (~30KB) — Main single-page site
-blog.html                   (~6KB)  — Standalone blog page
+index.html                  (~34KB) — Main single-page site
+blog.html                   (~10KB) — Blog listing page
+blog/*.html                 (~14KB) — One standalone article per file (first: ai-assisted-workflows.html)
 privacy.html                (~3KB)  — Privacy policy
 404.html                    (~2KB)  — Custom error page
 css/clark.css               (~20KB) — Complete design system

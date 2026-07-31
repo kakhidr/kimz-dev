@@ -6,6 +6,26 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.3.0] — 2026-07-31
+
+### Added
+- **Functional blog** on the existing static stack — no build step, no database, no cost:
+  - `blog/ai-assisted-workflows.html` — the first real article, which also doubles as a reusable post template (full meta, Open Graph, JSON-LD, `dir="ltr"` body).
+  - Rebuilt `blog.html` listing — one linked article card plus two "coming soon" placeholders.
+  - **Homepage discoverability** — Blog link added to the navbar and footer (bilingual EN/AR).
+- **Media support for posts** — responsive styling for images, `<figure>`/`<figcaption>`, inline SVG diagrams, and 16:9 YouTube embeds (new `.post-*` rules in `css/clark.css`); added `assets/img/blog/` for post images. The sample article demonstrates an on-brand inline SVG workflow diagram.
+- **Documentation** — README gained "Blog" and "Adding media" guides (how to add a post; image/YouTube/link/download snippets); `PROMPT.md` blog section rewritten to match.
+
+### Changed
+- `js/clark.js` — added `nav.experience` / `nav.training` translation keys so the blog nav translates.
+- `js/kimz.js` — added the Arabic `nav.blog` label for the homepage Blog link.
+- `sitemap.xml` — registered the new article URL and bumped `blog.html` `lastmod`.
+
+### Fixed
+- **Blog navigation bugs** — removed an undefined `toggleMobileNav()` inline handler (ReferenceError), stopped the language toggle double-firing (inline `onclick` + `clark.js` binding cancelling out), and corrected stale nav anchors (`#resume` / `#courses` / `#projects` → `#experience` / `#training`).
+
+---
+
 ## [3.2.0] — 2026-07-30
 
 ### Added
