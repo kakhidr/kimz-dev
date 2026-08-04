@@ -6,6 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.4.0] — 2026-08-04
+
+### Security
+- **Content-Security-Policy** — added a strict CSP to the `staticwebapp.config.json` global headers. It allowlists only the origins the site actually uses (self, Google Fonts, Web3Forms, hCaptcha) and sets `default-src 'self'`, `object-src 'none'`, `base-uri 'none'`, and `frame-ancestors 'none'`. If a blog post later embeds a YouTube video, add `https://www.youtube-nocookie.com` to `frame-src`.
+- **Source docs no longer served publicly** — a `routes` rule returns `404` for `/*.md`, so `README.md`, `CHANGELOG.md`, and `PROMPT.md` (which documents the internal build prompt) are no longer reachable over HTTP. They remain in version control.
+- **CI least privilege** — `quality.yml` now declares `permissions: contents: read`, scoping the workflow `GITHUB_TOKEN` to read-only.
+- **Permissions-Policy** — extended to also disable `payment` and `usb`.
+
+---
+
 ## [3.3.0] — 2026-07-31
 
 ### Added
