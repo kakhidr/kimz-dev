@@ -55,20 +55,27 @@ kimz-dev/
 ├── blog.html                  # Blog listing (links to articles in blog/)
 ├── blog/                      # Blog articles — one static HTML file per post
 │   └── ai-assisted-workflows.html
+├── training/                  # Course outline pages — one static HTML file per programme
+│   ├── securing-agentic-ai.html
+│   ├── ai-foundations-business-leaders.html
+│   ├── ai-process-automation.html
+│   ├── cyber-career-kickstart.html
+│   ├── cybersmart-camp.html
+│   └── make-it-land.html
 ├── privacy.html               # Privacy policy
 ├── 404.html                   # Custom error page
 ├── favicon.svg                # SVG favicon (amber K on charcoal)
 ├── favicon.ico                # ICO multi-size (16/32/48px)
 ├── apple-touch-icon.png       # iOS bookmark icon (180px)
 ├── robots.txt                 # Search engine crawl directives
-├── sitemap.xml                # XML sitemap (4 URLs)
+├── sitemap.xml                # XML sitemap (10 URLs)
 ├── site.webmanifest           # PWA manifest
 ├── css/
 │   ├── kimz.css              # Homepage design system — cinematic gold glassmorphism
-│   └── clark.css             # Legacy system (blog, privacy, 404)
+│   └── clark.css             # Legacy system (blog, training, privacy, 404)
 ├── js/
 │   ├── kimz.js               # Homepage: nav, reveal, i18n, custom select, embers
-│   └── clark.js              # Legacy: slider, i18n, a11y (blog, privacy, 404)
+│   └── clark.js              # Legacy: slider, i18n, a11y (blog, training, privacy, 404)
 ├── assets/
 │   └── img/
 │       └── optimized/         # WebP + PNG fallbacks (production-ready)
@@ -144,6 +151,26 @@ Replace `VIDEO_ID` with the part after `watch?v=` in the video URL.
 ```html
 <a href="../assets/slides.pdf" download>Download the slides (PDF)</a>
 ```
+
+## Training outlines
+
+Each training programme on the homepage links to a standalone outline page in `training/`,
+built on the same `.post` styles as the blog (`css/clark.css`, `js/clark.js`). The pages are
+KiMZ-branded summaries — audience, learning outcomes, module breakdown, format — with a
+`Course` JSON-LD block and a link back to `index.html#training`.
+
+**To add or edit an outline:**
+
+1. Copy an existing file in `training/` (e.g. `securing-agentic-ai.html`) to `training/<slug>.html`.
+2. Update the `<title>`, `<meta name="description">`, `<link rel="canonical">`, the Open Graph
+   tags, and the JSON-LD `name` / `description`.
+3. Replace the `<h1>`, the `.post-meta` line (category · format · audience) and the `.post-body`
+   content (`<h2>` / `<h3>` / `<p>` / `<ul>`).
+4. On the homepage, add a `.course-link` (`View outline →`) inside the matching `.course-card`
+   in the Training section of `index.html`, and add the URL to `sitemap.xml`.
+5. Commit and push — GitHub Actions deploys automatically.
+
+The `View outline` label is bilingual (EN/AR) via the `tc.outline` key in `js/kimz.js`.
 
 ## Deployment
 

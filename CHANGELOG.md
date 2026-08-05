@@ -6,6 +6,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.5.0] — 2026-08-05
+
+### Added
+- **Course outline pages** — a new `training/` folder with six KiMZ-branded outline pages (one per programme: Securing Agentic AI Systems, AI Foundations for Business Leaders, AI-Powered Business Process Automation, Cyber Career Kickstart, CyberSmart Camp, Make It Land). Built on the same `.post` styles as the blog (`css/clark.css`), each has full meta/Open Graph, a `Course` JSON-LD block, an audience/format/outcomes/module breakdown, and a link back to `index.html#training`.
+- **"View outline →" links** on all six homepage `.course-card`s (new `.course-link` styles in `css/kimz.css`), with a bilingual `tc.outline` label (EN/AR) in `js/kimz.js`. The arrow flips direction under `dir="rtl"`.
+- `sitemap.xml` now lists the six training URLs (10 URLs total).
+
+### Changed
+- **Hero rebalanced on desktop** — a new `@media (min-width:961px)` block in `css/kimz.css` caps hero height (`min(100svh, 820px)`) and enlarges the "At a Glance" panel (460px, larger stat type), removing the excess whitespace on large screens. Tablet and mobile layouts (≤960px) are deliberately untouched.
+- **Education & Research timeline decluttered** — removed the two non-academic entries (Microsoft Global Hackathon, Warshet KiMZ) so the column reads as a clean academic timeline (MSc → BEng → ITIL).
+
+### Fixed
+- **Skip-link "gold sliver"** — the "Skip to main content" link is now hidden off-screen with a height-proof `transform: translateY(-120%)` (was `top: -48px`, which left a ~2px gold sliver at the top-left of the page). It still slides into view on keyboard focus for accessibility.
+
+---
+
 ## [3.4.0] — 2026-08-04
 
 ### Security
