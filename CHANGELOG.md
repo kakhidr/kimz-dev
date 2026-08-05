@@ -6,6 +6,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.5.2] — 2026-08-05
+
+### Changed
+- **Tighter vertical rhythm** — reduced the desktop section-spacing token `--sp-6` from `6.5rem` to `4.5rem`, cutting the empty band between every section from ~208px to ~144px so the page reads as one connected flow instead of disconnected blocks. Mobile/tablet spacing (`--sp-5`, 4rem) is unchanged.
+- **Re-balanced hero** — the desktop hero now uses `padding-block: 104px 92px` (was top-only `104px`), re-centring the content upward and removing the excess whitespace above the headline.
+
+### Fixed
+- **Scroll-cue overlap** — the "Scroll" indicator no longer collides with the hero meta tags (e.g. "Dublin · Remote"). The hero re-centre plus a small `.scroll-hint` nudge (`bottom: 1.4rem → 1rem`) restores ~44px of clearance.
+
+---
+
 ## [3.5.1] — 2026-08-05
 
 ### Changed
