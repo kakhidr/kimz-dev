@@ -6,6 +6,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.5.1] — 2026-08-05
+
+### Changed
+- **"At a Glance" stat refreshed** — the fourth hero stat is now **6+ Programmes delivered** (with a count-up animation, reusing the existing `hero.s3l` Arabic label "برامج مُقدَّمة"), replacing the previous "60–70% Manual effort cut" metric so the panel leads with a concrete, self-describing achievement rather than a hedged KPI.
+- **"Certifications" → "Certifications & Skills"** — the Education & Research timeline item is renamed and enriched with a muted chip cloud of concrete focus areas (Prompt Engineering, Responsible AI, Agentic AI Solutions, Copilot & Agents, Microsoft Azure, DevOps, Cloud Computing, Workflow Automation, Leadership Principles) drawn from ongoing Microsoft Learning. New `.cert-tags` styles in `css/kimz.css`; ITIL remains the one named certification and the chips are framed as an applied toolkit, not formal credentials.
+
+---
+
 ## [3.5.0] — 2026-08-05
 
 ### Added
