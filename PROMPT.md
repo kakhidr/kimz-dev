@@ -1,12 +1,13 @@
 # Build Prompt — KiMZ.Dev Website
 
-> **Version:** 2.3 — 31 July 2026
+> **Version:** 2.4 — 6 August 2026
 > Use this prompt with an AI coding assistant (GitHub Copilot, Claude, ChatGPT, etc.) to recreate or extend this website.
 
 ### Revision History
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.4 | 2026-08-06 | Synced spec to the current site: homepage rebuilt on the bespoke **KiMZ** design system (`css/kimz.css` + `js/kimz.js`) with an embers-canvas hero + "At a glance" stats panel (Clark now powers only the blog/training subpages); standalone **training outline** pages in `training/` with `Course` JSON-LD; new **"Agentic AI in 90 Minutes"** short-format programme + flexible-formats footer line; "Professional Skills" timeline chip cloud; tighter section rhythm + scroll-cue fix. **Security hardening** (Content-Security-Policy + hardened headers in `staticwebapp.config.json`, `/*.md` → 404 so repo docs aren't served, CI `permissions: contents: read`, Permissions-Policy incl. `payment`/`usb`). **PR-based deploy workflow** (feature branch → PR → squash-merge → auto-deploy) |
 | 2.3 | 2026-07-31 | Functional blog (first article + reusable template in `blog/`), homepage Blog nav/footer links, post media support (images, figures, inline SVG, 16:9 YouTube embeds), blog nav/language bug fixes |
 | 2.2 | 2026-07-30 | Functional Web3Forms contact form, hCaptcha protection, business Gmail address, privacy wording updated |
 | 2.1 | 2026-06-19 | Repo cleanup, inline handlers removed, hero dots as buttons, SVG hamburger, pause/play, GitHub Actions CI, SWA 404 fix, placeholder policy added |
@@ -30,7 +31,7 @@ Build me a single-page portfolio and training website with the following specifi
 
 ### Design System
 
-- **Template reference:** Clark by Colorlib (single-page portfolio structure)
+- **Design systems:** the **homepage** runs on a bespoke **KiMZ** system (`css/kimz.css` + `js/kimz.js`); the **blog and training-outline** subpages reuse a **Clark**-derived system (`css/clark.css` + `js/clark.js`, Clark by Colorlib). Both share the palette, fonts and inline-SVG icon style below
 - **Color palette:**
   - Primary: Amber Gold `#D89D2A`
   - Background: Dark Charcoal `#1A1A1A`
@@ -45,75 +46,51 @@ Build me a single-page portfolio and training website with the following specifi
 
 ### Sections (single-page, scroll-based navigation)
 
-1. **Navbar** — Fixed, transparent → solid on scroll. Brand "KiMZ.Dev" top-left. Scroll spy highlights active section. Language toggle button (EN/AR). Mobile hamburger menu with ARIA attributes (`aria-expanded`, `aria-controls`, `aria-hidden`), Escape key to close.
+Nav order: **Home · About · Experience · Training · Skills · Blog · Contact.**
 
-2. **Hero Slider** — Fullscreen, 3 slides auto-rotating every 5 seconds with dot navigation:
-   - Slide 1: Personal intro — "I'm Karim Khidr", AI & Cybersecurity Trainer, avatar image, CTA buttons
-   - Slide 2: Training value prop — "Learn. Build. Secure.", experience highlight
-   - Slide 3: YouTube channel — "The Workshop" (ورشة كيمز), subscribe CTA
-   - Each slide supports a background image with dark overlay
-   - Pauses on hover/focus, respects `prefers-reduced-motion`
+1. **Navbar** — Fixed, transparent → solid on scroll. Brand "KiMZ.Dev" top-left. Scroll-spy highlights the active section. Language toggle button ("ع" ↔ "EN"). Mobile hamburger with ARIA attributes (`aria-expanded`, `aria-controls`, `aria-hidden`), Escape key to close.
 
-3. **Audience Pathways** — 3-card grid entry points:
-   - Students & Self-Learners → free YouTube content
-   - Universities & Colleges → guest lectures, workshop modules
-   - Organisations & Teams → custom corporate training
-   - Each card: SVG icon, heading, short description, CTA link
+2. **Hero** (`#home`) — Full-height single view (no slider). Animated ember particles on a `<canvas id="embers">` plus soft glow blobs and a faint grid overlay (all `aria-hidden`, suppressed under `prefers-reduced-motion`). **Left:** eyebrow ("Karim Khidr · AI & Cybersecurity Trainer"), headline "Turning complex technology into *practical skills*.", lede, tagline "Learn. Build. Secure.", two CTAs ("Explore training" → `#training`; "Watch on YouTube"), and a row of meta chips (AI · Cybersecurity · Cloud & Azure · Bilingual EN/AR · Dublin · Remote). **Right:** an **"At a glance"** glass panel with four count-up stats — 20+ Years in tech, 1st First-Class MSc, 6+ Programmes delivered, EN·AR Bilingual delivery — plus an availability pill ("Available for new training"). A scroll cue sits at the bottom.
 
-4. **About** — Two-column: profile photo (left) + bio text with info list (right). Animated counter ("20+ Years in Tech"). Contact Me button.
+3. **About** (`#about`) — Two-column: framed portrait with a floating "20+ Years" badge (left) + bio (right): eyebrow, "An engineer who teaches — not just talks", lede, a supporting paragraph, and chips (Dublin, Ireland · Arabic·English · First-Class Honours MSc). Animated 20+ counter.
 
-5. **Resume** — Career timeline (balanced two-column layout):
-   - Left column: Career roles with dates, titles, companies, descriptions
-   - Right column: Education, advisory, brand work
-   - **Three distinct Microsoft roles:**
-     - Senior Service Engineer (2024–present)
-     - Service Engineer II (2020–2024)
-     - Service Engineer (2017–2020)
-   - Prior: Orange Business Services (2007–2017), Alexandria University (2005–2007)
-   - Education: MSc Cybersecurity First Class Honours (overall result: 82%, Dissertation 91%), BEng Electronics & Communications
-   - **No "GPA 82"** — use "overall result: 82%"
+4. **Experience** (`#experience`) — Balanced two-column timeline:
+   - **Career:** three Microsoft roles — Senior Service Engineer (2024–present), Service Engineer II (2020–2024), Service Engineer (2017–2020) — then Orange Business Services (2007–2017) and Alexandria University, Technical Instructor (2005–2007)
+   - **Education & Research:** MSc Cybersecurity, Trust & Privacy (2023, First-Class Honours, 82% overall / 91% dissertation on adversarial ML in intrusion detection); BEng Electronics & Communications; and a **"Professional Skills"** entry ("A current, hands-on skillset") shown as a chip cloud of ~10 named skills — Prompt Engineering, Responsible AI, Agentic AI Solutions, Copilot & Agents, Microsoft Azure, DevOps, Cloud Computing, Workflow Automation, ITIL Service Management, Leadership Principles
+   - **No "GPA"** — use "overall result: 82%"
 
-6. **Courses** — 6 service cards in a 3×2 grid:
-   - AI Automation & Workflows
-   - Cybersecurity Fundamentals
-   - AI in Security Operations
-   - Cloud & SRE Practices
-   - Corporate Training Programs
-   - 1:1 Consulting & Advisory
-   - Each card: SVG icon, title, description
+5. **Training** (`#training`) — Six programme cards ("Programmes I've designed & delivered") in a responsive grid; each has an SVG icon, a category tag, a title, a description, and a **"View outline →"** link to a standalone page in `training/`:
+   - Securing Agentic AI Systems (AI Security)
+   - AI Foundations for Business Leaders (Leadership)
+   - AI-Powered Business Process Automation (Automation)
+   - Cyber Career Kickstart — AI Integrated (Careers)
+   - CyberSmart Camp (Schools)
+   - Agentic AI in 90 Minutes (Short Format) — flagship short/briefing format
+   - A footer line offers custom corporate & university programmes "in flexible formats, from 90-minute briefings to multi-day bootcamps", with a "Request a custom program" CTA
 
-7. **Credibility ("Why Learn With Karim")** — 4-card grid:
-   - Real-World Engineering (20+ years production, not classroom-only)
-   - Proven Research (MSc First Class, published dissertation)
-   - Bilingual Delivery (EN + AR, cultural bridge)
-   - Active Practitioner (still engineering daily, current tooling)
+6. **Why Learn** (`#why`) — 4-card grid ("Training you can trust"): Real-world engineering, Proven research, Bilingual delivery, Active practitioner.
 
-8. **Skills** — Evidence-based skill labels (NOT percentage bars):
-   - AI & Automation → "Advanced" (daily production use)
-   - Cybersecurity → "Strong Applied" (MSc + enterprise ops)
-   - Cloud & Azure → "Advanced" (7+ years Azure)
-   - Incident Management → "Advanced" (enterprise-scale)
-   - Leadership → "Strong Applied" (team lead + training)
-   - Technical Writing → "Research & Applied" (MSc dissertation + docs)
+7. **Skills** (`#skills`) — Six proficiency bars ("Evidence-based expertise", "levels rated honestly"), each with a plain-language level label that animates its width in on scroll:
+   - AI & Automation → "Advanced"
+   - Cybersecurity → "Strong Applied"
+   - Cloud & Azure → "Advanced · 7+ yrs"
+   - Incident Management → "Advanced"
+   - Leadership & Training → "Strong Applied"
+   - Technical Writing & Research → "Applied"
 
-9. **Projects** — 6 cards in a 3×2 grid:
-   - AI Incident Triage, MSc Dissertation, Warshet KiMZ, Security Automation, Cloud Monitoring, Knowledge Management
-   - Each card: SVG icon, title, description
-   - (Placeholder — detailed project pages pending user content)
+8. **Pathways** (`#pathways`) — 3-card grid ("A path for every audience"): Students & individuals (→ YouTube), Universities (→ plan a lecture), Organisations (→ request a program). Each card: number key, heading, description, CTA link.
 
-10. **Blog** — 3 preview cards linking to `blog.html`:
-    - Each card: SVG icon, meta (date + tags), title, excerpt
-    - (Content pending — no fabricated articles)
-
-11. **Contact** — Two-column: info list (left) + form (right)
+9. **Contact** (`#contact`) — Two-column: info list (left) + Web3Forms form (right)
     - Info: Location (Dublin), Email, LinkedIn, YouTube
-    - Form: Name, Organisation, Email, Enquiry Type dropdown (8 categories), Message, Submit
-    - Enquiry types: General, Training for Myself, University/College Partnership, Corporate Team Training, Guest Lecture, Consulting/Advisory, Content/Media Collaboration, Other
-    - Form submits to Web3Forms Free and sends notifications to the business inbox
-    - Required browser validation, hCaptcha protection, and accessible success/error messages
-    - Visible `<label>` elements above every input
+    - Form: Name, Organisation, Email, Enquiry Type dropdown, Message, Submit
+    - Enquiry types (8): University lecture / guest session, University curriculum / workshop, Corporate team training, Executive / leadership AI briefing, Schools / youth programme, Train-the-trainer, Speaking / podcast, Something else
+    - Submits to Web3Forms (Free) and sends notifications to the business inbox
+    - Required browser validation, hCaptcha protection, accessible success/error messages
+    - Visible `<label>` above every input
 
-12. **Footer** — Brand "KiMZ.Dev", Arabic tagline, social SVG icons (YouTube, Instagram, LinkedIn, Email), copyright, Colorlib credit, privacy link, employer disclaimer
+10. **Footer** — Brand "KiMZ.Dev", Arabic tagline, social SVG icons (YouTube, Instagram, LinkedIn, Email), copyright ("© 2026 KiMZ.Dev · Karim Khidr · Privacy"), and the employer disclaimer.
+
+> **Retired sections:** the earlier standalone **Projects** grid and the on-homepage **Blog preview** section have been removed — Projects is gone, and the Blog now lives on its own page reached from the navbar and footer.
 
 ### Bilingual (i18n) System
 
@@ -123,56 +100,68 @@ Build me a single-page portfolio and training website with the following specifi
 - Full EN and AR translation objects in JavaScript
 - AR mode: sets `document.documentElement.lang` and `document.documentElement.dir`
 - Dropdown options translated on language switch
-- Translations cover: navbar, hero slides, slider labels, pathways, about, resume, courses, credibility, skills, projects, blog, contact, footer (including disclaimer)
+- Translations cover: navbar, hero (copy, meta chips, "At a glance" stats), about, experience timeline, training cards, why-learn, skills, pathways, contact (incl. dropdown options), footer (including disclaimer); subpage nav/footer chrome is bilingual via `js/clark.js`
 
 ### Accessibility (WCAG 2.1/2.2 AA principles)
 
-- **Skip-to-content** link targets `<main id="main-content">`
+- **Skip-to-content** link targets `<main id="main">`
 - **`:focus-visible`** outlines on all interactive elements (2px amber)
-- **`prefers-reduced-motion`** disables all transitions/animations AND stops hero auto-rotation
-- **Progressive enhancement** — `.js` class on `<html>`, animations only apply when JS loads
-- **No inline event handlers** — all interactions via `addEventListener` in `clark.js`
+- **`prefers-reduced-motion`** disables transitions/animations, halts the hero ember canvas, and reveals scroll-in content immediately
+- **Progressive enhancement** — `.js` class on `<html>`; scroll-reveal and count-up effects only apply when JS loads (content is fully visible without JS)
+- **No inline event handlers** — all interactions via `addEventListener` (`js/kimz.js` on the homepage, `js/clark.js` on subpages)
 - **Mobile nav** — SVG hamburger/close icons, `aria-expanded`, `aria-controls`, `aria-hidden`; Escape closes nav and returns focus
-- **Hero dots** — `<button type="button">` with `data-slide-index`, `aria-label`, `aria-current`
-- **Pause/play button** — `aria-pressed`, stops slider permanently after user interaction
-- **Inactive slides** — `visibility: hidden`, `pointer-events: none`, `aria-hidden="true"`, links removed from tab order
-- **Hero slider** pauses on `mouseenter`/`focusin`, resumes on leave (only if not manually paused)
+- **Decorative layers** — hero canvas, glow blobs and grid overlay are `aria-hidden`
+- **Reveal-on-scroll** — `.reveal` elements fade/slide in via IntersectionObserver, with a no-JS fallback that keeps them visible
 - **Visible labels** on all form inputs
 - **Semantic HTML** — `<main>`, `<nav>`, `<section>`, `<footer>` landmark regions
 
 ### SEO & Platform Files
 
 - `robots.txt` — Allow all, reference sitemap
-- `sitemap.xml` — All public URLs (index, blog, privacy)
+- `sitemap.xml` — All public URLs (index, blog + articles, six training outlines, privacy)
 - `site.webmanifest` — PWA-ready with brand colors and icons
 - `404.html` — Styled custom error page
 - `privacy.html` — Static privacy policy covering contact-form processing, hCaptcha, Google Fonts, and Azure hosting
-- `staticwebapp.config.json` — Security headers + 404 override
-- Structured data (JSON-LD `ProfessionalService`) in `<head>`
+- `staticwebapp.config.json` — Content-Security-Policy + hardened security headers, `/*.md` → 404 (repo docs never served), navigation fallback + custom 404 override
+- Structured data (JSON-LD): `ProfessionalService` on the homepage, `Course` on training outlines, `BlogPosting` on articles
 - Open Graph + Twitter Card meta tags
 - Canonical URLs on all pages
 - `<meta name="theme-color" content="#D89D2A">`
 
+### Security Hardening
+
+- **Content-Security-Policy** in `staticwebapp.config.json`: `default-src 'self'` with explicit allowances only for the runtime dependencies — Google Fonts (`style-src`/`font-src`), the Web3Forms API (`connect-src`/`form-action`), and hCaptcha (`script-src`/`frame-src`/`connect-src`); `object-src`, `base-uri` and `frame-ancestors` locked to `'none'`
+- **Security headers:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and a `Permissions-Policy` disabling `camera`, `microphone`, `geolocation`, `payment` and `usb`
+- **`/*.md` returns 404** so repository source docs (README, PROMPT, CHANGELOG) are never served from the live site
+- **Least-privilege CI:** both GitHub Actions workflows declare `permissions: contents: read` — no write token in the deploy or quality pipelines
+
 ### Animations & Interactions
 
 - **Scroll spy:** Highlights active nav link based on scroll position
-- **Navbar shrink:** Reduces padding and adds background on scroll
-- **Hero slider:** Auto-rotate with fade transitions, clickable dots, pause on interaction
-- **Scroll animations:** Elements with `.animate` class fade in + slide up when entering viewport (IntersectionObserver), only when JS loaded (`.js` class present)
-- **Skill labels:** Fade in on scroll (no percentage fill animations)
-- **Counter:** Animates from 0 to target number on scroll
-- **Section headings:** Large background text (`.big-text`) behind section title, `user-select: none`
+- **Navbar shrink:** Reduces padding and adds a solid background on scroll
+- **Hero embers:** Lightweight particle animation on `<canvas id="embers">` (paused under `prefers-reduced-motion`)
+- **Reveal on scroll:** Elements with `.reveal` (plus `.d1`/`.d2`/`.d3` stagger delays) fade in + slide up when entering the viewport (IntersectionObserver), only when JS is loaded (`.js` class present)
+- **Skill bars:** Animate their width (`--w`) in on scroll
+- **Counters:** `data-count` numbers animate from 0 to target on scroll (e.g. 20+, 6+)
+- **Section rhythm:** `.eyebrow` + heading pattern per section; alternating tinted sections (`.section-tint`) and a shared spacing scale keep the page reading as one connected flow
 
 ### Blog (`blog.html` + `blog/`)
 
 - Same navbar (links back to `index.html#section`) and Clark design system (clark.css + clark.js)
-- Section heading with big-text background; blog cards with SVG icons (same style as main page)
+- Section heading with big-text background; blog cards with SVG icons (same inline-SVG icon style as the rest of the site)
 - `blog.html` is the **listing**: one linked article card plus "coming soon" placeholders
 - Each article is a **standalone HTML file in `blog/`** (e.g. `blog/ai-assisted-workflows.html`), styled by the `.post-*` prose rules in `clark.css`, with full meta / Open Graph / JSON-LD and a `dir="ltr"` body so the AR toggle only re-flows the nav/footer chrome, not the English prose
 - The first article doubles as a **reusable template** — copy it to a new slug, update the meta and body, then add a linked card in `blog.html`
 - **Media support** (no build step, no cost): links, images via `<figure>`/`<figcaption>`, inline SVG diagrams, and responsive 16:9 YouTube embeds (`.post-embed`); post images live in `assets/img/blog/`
 - **Homepage discoverability** — a Blog link in both the navbar and footer (bilingual EN/AR)
 - Subscribe CTA replaced with "Follow on LinkedIn / Subscribe on YouTube" links; same footer with disclaimer
+
+### Training Outlines (`training/`)
+
+- Every course card on the homepage links to a **standalone outline page** in `training/` (e.g. `training/agentic-ai-90.html`), built on the same `.post-*` prose rules and subpage design system as the blog (`css/clark.css` + `js/clark.js`), with a `dir="ltr"` body so the AR toggle only re-flows the nav/footer chrome
+- Each outline carries full meta / Open Graph, a `Course` JSON-LD block (`name`, `description`, `provider` = KiMZ.Dev, `instructor` = Karim Khidr), an **audience → outcomes → module/agenda breakdown → how it's delivered** structure, and a "← Back to all programmes" link to `index.html#training`
+- Formats span full multi-session programmes and a short **"Agentic AI in 90 Minutes"** briefing — reinforcing that delivery ranges from 90-minute sessions to multi-day bootcamps
+- Any outline doubles as a reusable template — copy it to a new slug, update the meta / JSON-LD / body, add a `.course-link` card in the Training section of `index.html`, and add the URL to `sitemap.xml`
 
 ### Favicon
 
@@ -192,7 +181,9 @@ Build me a single-page portfolio and training website with the following specifi
 
 - Azure Static Web Apps (Free tier)
 - No build step — `--skipAppBuild true`
-- `staticwebapp.config.json` for routing, security headers, and custom 404
+- **Deploys via GitHub Actions on push to `main`; changes land through pull requests** (feature branch → PR → squash-merge → auto-deploy on `main`), not direct pushes
+- Two workflows — a **Quality Checks** job (HTMLHint, `node --check`, Stylelint) and the **Azure Static Web Apps** deploy — both scoped to least-privilege `permissions: contents: read`
+- `staticwebapp.config.json` provides routing, CSP + security headers, `/*.md` → 404, navigation fallback and the custom 404
 - Also works on any static host: GitHub Pages, Netlify, Vercel
 
 ### Content Rules
@@ -203,39 +194,41 @@ Build me a single-page portfolio and training website with the following specifi
 - Employer disclaimer in footer: "Views expressed are personal..."
 - Accessibility: designed toward WCAG 2.1/2.2 AA principles, subject to automated and manual testing
 - Responsive: mobile-first with breakpoints at 768px, 992px, 1200px
-- Colorlib attribution required in footer (CC BY 3.0)
+- Colorlib attribution (CC BY 3.0) applies to the Clark-derived blog/training subpage styles
 - All external links must have `rel="noopener noreferrer"`
 
 ### Content Placeholder Policy
 
-Courses, projects, case studies and blog articles are intentionally placeholders
-until reviewed and approved by the site owner. AI coding assistants must not
-invent or publish missing content.
+The six **training programmes** and their outline pages are real, owner-approved
+content. Any *additional* case studies, project write-ups or blog articles remain
+placeholders until reviewed and approved by the site owner — AI coding assistants
+must not invent or publish missing content.
 
 ### Owner Validation Notes
 
 - TODO(owner): Confirm whether Senior Service Engineer began in 2023 or 2024 (currently set to 2024).
-- Review and approve course content before publication.
-- Review and approve project case studies before publication.
-- Review and approve blog articles before publication.
+- Review and approve any new blog articles before publication.
 
 ---
 
 ## File Output Expected
 
 ```
-index.html                  (~34KB) — Main single-page site
+index.html                  (~36KB) — Homepage (KiMZ design system)
 blog.html                   (~10KB) — Blog listing page
 blog/*.html                 (~14KB) — One standalone article per file (first: ai-assisted-workflows.html)
-privacy.html                (~3KB)  — Privacy policy
-404.html                    (~2KB)  — Custom error page
-css/clark.css               (~20KB) — Complete design system
-js/clark.js                 (~13KB) — All interactions, i18n, and a11y
+training/*.html             (~11KB) — One standalone course outline per programme (Course JSON-LD)
+privacy.html                (~4KB)  — Privacy policy
+404.html                    (~1KB)  — Custom error page
+css/kimz.css                (~29KB) — Homepage design system
+css/clark.css               (~25KB) — Blog + training subpage design system
+js/kimz.js                  (~27KB) — Homepage interactions, i18n, a11y
+js/clark.js                 (~25KB) — Subpage interactions, i18n, a11y
 favicon.svg                 (<1KB)  — SVG favicon
 robots.txt                  (<1KB)  — Crawl directives
-sitemap.xml                 (<1KB)  — XML sitemap
+sitemap.xml                 (~1KB)  — XML sitemap
 site.webmanifest            (<1KB)  — PWA manifest
-staticwebapp.config.json    (<1KB)  — Azure SWA config + security headers
+staticwebapp.config.json    (~1KB)  — Azure SWA config: CSP, security headers, md-404, custom 404
 ```
 
 ## Social Links

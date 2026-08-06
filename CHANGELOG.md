@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.6.1] — 2026-08-06
+
+### Documentation
+- **Synced `PROMPT.md` to the current site (build spec bumped to v2.4).** The prompt still described the original Clark single-page build; it now reflects the **KiMZ** homepage design system (`css/kimz.css` + `js/kimz.js`) with the embers-canvas hero and "At a glance" stats panel, the current section lineup (Navbar · Hero · About · Experience · Training · Why Learn · Skills · Pathways · Contact · Footer), the `training/` outline pages with `Course` JSON-LD, the **security hardening** (CSP, `/*.md` → 404, least-privilege CI, Permissions-Policy incl. `payment`/`usb`), and the **PR-based deploy workflow**. Retired the stale Hero-slider, Projects, and on-homepage Blog-preview descriptions; updated the File Output list, i18n coverage, and placeholder policy.
+
+---
+
 ## [3.6.0] — 2026-08-06
 
 ### Added
