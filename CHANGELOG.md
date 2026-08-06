@@ -6,6 +6,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.6.0] — 2026-08-06
+
+### Added
+- **New training programme: "Agentic AI in 90 Minutes"** — a short-format course card (new "Short Format" category with a clock icon) linking to a full outline page at `training/agentic-ai-90.html`. The outline covers a real 90-minute agenda: what agentic AI is, the anatomy of an agent (model · tools · memory · planning loop), a live walkthrough, failure modes & guardrails, and how to pick a safe first use case — with a `Course` JSON-LD block.
+- **Short-format delivery highlighted** — the Training footer line now reads "Plus custom corporate & university programmes — in flexible formats, from 90-minute briefings to multi-day bootcamps," signalling that briefings and short sessions are on offer alongside full programmes.
+
+### Removed
+- **"Make It Land — Knowledge That Sticks"** course card and `training/make-it-land.html` outline page (superseded by the Agentic AI short-format programme; still recoverable from git history).
+
+### Changed
+- i18n: renamed the sixth course's Arabic keys (`tc.trainer` → `tc.short`, `td.6` → `td.agentic90`) and refreshed the `train.foot` Arabic copy to match the new formats line.
+- Docs: `README.md` "add an outline / add a post" steps now describe the pull-request deploy flow (commit on a feature branch, open a PR, merge to `main`).
+
+---
+
 ## [3.5.3] — 2026-08-06
 
 ### Changed

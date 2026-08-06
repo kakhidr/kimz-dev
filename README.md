@@ -24,7 +24,7 @@ A single-page portfolio and training website for **Karim Khidr (KiMZ)** — AI &
 - 🎬 **Cinematic Hero** — Glassmorphism "at a glance" stat panel, animated warm ember motif, gradient headline
 - 👤 **About** — Bio with a single circular amber-framed photo placeholder + experience counter
 - 🗓️ **Experience** — Two-column timeline: career (Microsoft, Orange, Alexandria) + education & research (MSc First-Class, certifications, Warshet KiMZ)
-- 🎓 **Training** — Curated preview of real delivered programmes (AI, AI security, cyber, schools, train-the-trainer) + custom-programme CTA
+- 🎓 **Training** — Curated preview of real delivered programmes (AI, AI security, cyber, schools, short formats) + custom-programme CTA
 - 📊 **Skills** — Evidence-based levels with animated proficiency bars
 - 🛤️ **Pathways** — Dedicated entry points for Students, Universities, and Organisations
 - ✅ **Why Learn With Karim** — 4 evidence-backed credibility pillars
@@ -61,7 +61,7 @@ kimz-dev/
 │   ├── ai-process-automation.html
 │   ├── cyber-career-kickstart.html
 │   ├── cybersmart-camp.html
-│   └── make-it-land.html
+│   └── agentic-ai-90.html
 ├── privacy.html               # Privacy policy
 ├── 404.html                   # Custom error page
 ├── favicon.svg                # SVG favicon (amber K on charcoal)
@@ -110,7 +110,7 @@ The blog is plain static HTML — no build step, no database, no cost. The listi
    content. Write normal HTML (`<h2>`, `<p>`, `<ul>`, `<blockquote>`) — no classes needed.
 4. In `blog.html`, copy the first `.blog-card` (the linked one) and update its title, meta and
    `href` to point at your new file. Remove a `.is-soon` placeholder if you like.
-5. Commit and push — GitHub Actions deploys automatically.
+5. Commit on a feature branch, open a pull request, and merge — GitHub Actions deploys `main` automatically.
 
 Article bodies are English for now; the nav/footer chrome stays bilingual (EN/AR) via `js/clark.js`.
 Keep `dir="ltr"` on the `<article>` so switching to Arabic only re-flows the chrome, not the prose.
@@ -168,7 +168,7 @@ KiMZ-branded summaries — audience, learning outcomes, module breakdown, format
    content (`<h2>` / `<h3>` / `<p>` / `<ul>`).
 4. On the homepage, add a `.course-link` (`View outline →`) inside the matching `.course-card`
    in the Training section of `index.html`, and add the URL to `sitemap.xml`.
-5. Commit and push — GitHub Actions deploys automatically.
+5. Commit on a feature branch, open a pull request, and merge — GitHub Actions deploys `main` automatically.
 
 The `View outline` label is bilingual (EN/AR) via the `tc.outline` key in `js/kimz.js`.
 
