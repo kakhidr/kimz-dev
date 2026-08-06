@@ -6,6 +6,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.6.2] — 2026-08-06
+
+### Fixed
+- **Hero button icons no longer disappear.** The two hero call-to-action buttons ("Explore training" / "Watch on YouTube") carried the `data-i18n` translation attribute directly on the `<a>`, so the language engine's `textContent` update wiped their inline SVG icons (the arrow and play glyphs) on **every** page load — even in English. Each label is now wrapped in an inner `<span data-i18n>`, restoring the icons and keeping them intact when switching to Arabic and back.
+
+### Added
+- **Bilingual Experience timeline.** The career and education timeline (role titles, notes, the "Professional Skills" label, and its "A current, hands-on skillset" headline) now translates into Arabic via 17 new `data-i18n` keys. Company and university names (Microsoft, Orange Business Services, Alexandria University, University of Bedfordshire) and date ranges are intentionally kept as-is, matching standard bilingual practice for proper nouns.
+
+---
+
 ## [3.6.1] — 2026-08-06
 
 ### Documentation
