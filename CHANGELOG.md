@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.5.3] — 2026-08-06
+
+### Changed
+- **"Certifications & Skills" → "Professional Skills"** — reframed the Education & Research timeline item so the current, applied skillset leads. The headline is now "A current, hands-on skillset" (was "ITIL Service Management"), and **ITIL is embedded as one chip among the ten** rather than dating the block as the bold heading. Removed the ITIL-specific subheading; the intro line now spans AI, cloud, security, automation and service delivery.
+
+---
+
 ## [3.5.2] — 2026-08-05
 
 ### Changed
