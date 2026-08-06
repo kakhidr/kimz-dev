@@ -21,10 +21,17 @@
   /* ---------- Mobile menu ---------- */
   var toggle = document.querySelector(".menu-toggle");
   var menu = document.getElementById("nav-menu");
+  var mobileNav = window.matchMedia("(max-width: 760px)");
+  function syncMenuHidden() {
+    /* The menu is always visible on desktop, so aria-hidden must not remove it
+       from assistive tech there; only the collapsed mobile panel is hidden. */
+    if (mobileNav.matches) menu.setAttribute("aria-hidden", String(!menu.classList.contains("open")));
+    else menu.removeAttribute("aria-hidden");
+  }
   function setMenu(open) {
     menu.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
-    menu.setAttribute("aria-hidden", String(!open));
+    syncMenuHidden();
   }
   if (toggle && menu) {
     toggle.addEventListener("click", function () {
@@ -36,6 +43,11 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") setMenu(false);
     });
+    mobileNav.addEventListener("change", function () {
+      if (mobileNav.matches) syncMenuHidden();
+      else setMenu(false);
+    });
+    syncMenuHidden();
   }
 
   /* ---------- Scroll reveal (one-time) ---------- */
