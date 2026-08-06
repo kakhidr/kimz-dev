@@ -6,6 +6,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.6.3] — 2026-08-06
+
+### Fixed
+- **Desktop navigation was hidden from assistive technology.** The main `#nav-menu` carried a static `aria-hidden="true"` that was only ever cleared by the mobile hamburger toggle — which is hidden on desktop. As a result, screen-reader users on desktop could not perceive the navigation links at all. The attribute is now managed responsively: it applies only to the collapsed mobile panel (reflecting its open/closed state) and is removed entirely on desktop, where the menu is always visible. State is kept correct across viewport resizes.
+- **Content was invisible with JavaScript disabled.** Scroll-reveal elements start at `opacity:0` and only become visible once JavaScript adds the `.in` class, so with scripting turned off the whole page rendered blank. A `<noscript>` fallback now forces `.reveal` content visible and fills in skill-bar widths when JavaScript is unavailable.
+
+---
+
 ## [3.6.2] — 2026-08-06
 
 ### Fixed
