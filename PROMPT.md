@@ -1,12 +1,13 @@
 # Build Prompt — KiMZ.Dev Website
 
-> **Version:** 2.4 — 6 August 2026
+> **Version:** 2.5 — 7 August 2026
 > Use this prompt with an AI coding assistant (GitHub Copilot, Claude, ChatGPT, etc.) to recreate or extend this website.
 
 ### Revision History
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.5 | 2026-08-07 | Bilingual **Experience timeline** (role titles, notes and the "Professional Skills" label now translate) plus an **icon-/markup-safe i18n pattern** (labels that sit beside an inline SVG, and mid-sentence emphasis, wrap each text run in its own `<span data-i18n>` so child markup survives the `textContent` swap); **accessibility** — desktop nav `aria-hidden` managed responsively (removed on desktop, applied only to the collapsed mobile panel, kept correct on resize) + a `<noscript>` fallback that forces `.reveal` content and skill-bar widths visible without JS; renamed **"Cloud & Azure" → "Cloud Computing"** (hero chip + skills bar, EN/AR); footer gains an **"Explore" nav column mirroring the header**; training footer **emphasises "90-minute briefings"** (bold gold) to spotlight short-format delivery; contact eyebrow spacing aligned with the other section headers |
 | 2.4 | 2026-08-06 | Synced spec to the current site: homepage rebuilt on the bespoke **KiMZ** design system (`css/kimz.css` + `js/kimz.js`) with an embers-canvas hero + "At a glance" stats panel (Clark now powers only the blog/training subpages); standalone **training outline** pages in `training/` with `Course` JSON-LD; new **"Agentic AI in 90 Minutes"** short-format programme + flexible-formats footer line; "Professional Skills" timeline chip cloud; tighter section rhythm + scroll-cue fix. **Security hardening** (Content-Security-Policy + hardened headers in `staticwebapp.config.json`, `/*.md` → 404 so repo docs aren't served, CI `permissions: contents: read`, Permissions-Policy incl. `payment`/`usb`). **PR-based deploy workflow** (feature branch → PR → squash-merge → auto-deploy) |
 | 2.3 | 2026-07-31 | Functional blog (first article + reusable template in `blog/`), homepage Blog nav/footer links, post media support (images, figures, inline SVG, 16:9 YouTube embeds), blog nav/language bug fixes |
 | 2.2 | 2026-07-30 | Functional Web3Forms contact form, hCaptcha protection, business Gmail address, privacy wording updated |
@@ -50,7 +51,7 @@ Nav order: **Home · About · Experience · Training · Skills · Blog · Contac
 
 1. **Navbar** — Fixed, transparent → solid on scroll. Brand "KiMZ.Dev" top-left. Scroll-spy highlights the active section. Language toggle button ("ع" ↔ "EN"). Mobile hamburger with ARIA attributes (`aria-expanded`, `aria-controls`, `aria-hidden`), Escape key to close.
 
-2. **Hero** (`#home`) — Full-height single view (no slider). Animated ember particles on a `<canvas id="embers">` plus soft glow blobs and a faint grid overlay (all `aria-hidden`, suppressed under `prefers-reduced-motion`). **Left:** eyebrow ("Karim Khidr · AI & Cybersecurity Trainer"), headline "Turning complex technology into *practical skills*.", lede, tagline "Learn. Build. Secure.", two CTAs ("Explore training" → `#training`; "Watch on YouTube"), and a row of meta chips (AI · Cybersecurity · Cloud & Azure · Bilingual EN/AR · Dublin · Remote). **Right:** an **"At a glance"** glass panel with four count-up stats — 20+ Years in tech, 1st First-Class MSc, 6+ Programmes delivered, EN·AR Bilingual delivery — plus an availability pill ("Available for new training"). A scroll cue sits at the bottom.
+2. **Hero** (`#home`) — Full-height single view (no slider). Animated ember particles on a `<canvas id="embers">` plus soft glow blobs and a faint grid overlay (all `aria-hidden`, suppressed under `prefers-reduced-motion`). **Left:** eyebrow ("Karim Khidr · AI & Cybersecurity Trainer"), headline "Turning complex technology into *practical skills*.", lede, tagline "Learn. Build. Secure.", two CTAs ("Explore training" → `#training`; "Watch on YouTube"), and a row of meta chips (AI · Cybersecurity · Cloud Computing · Bilingual EN/AR · Dublin · Remote). **Right:** an **"At a glance"** glass panel with four count-up stats — 20+ Years in tech, 1st First-Class MSc, 6+ Programmes delivered, EN·AR Bilingual delivery — plus an availability pill ("Available for new training"). A scroll cue sits at the bottom.
 
 3. **About** (`#about`) — Two-column: framed portrait with a floating "20+ Years" badge (left) + bio (right): eyebrow, "An engineer who teaches — not just talks", lede, a supporting paragraph, and chips (Dublin, Ireland · Arabic·English · First-Class Honours MSc). Animated 20+ counter.
 
@@ -66,14 +67,14 @@ Nav order: **Home · About · Experience · Training · Skills · Blog · Contac
    - Cyber Career Kickstart — AI Integrated (Careers)
    - CyberSmart Camp (Schools)
    - Agentic AI in 90 Minutes (Short Format) — flagship short/briefing format
-   - A footer line offers custom corporate & university programmes "in flexible formats, from 90-minute briefings to multi-day bootcamps", with a "Request a custom program" CTA
+   - A footer line offers custom corporate & university programmes "in flexible formats, from **90-minute briefings** to multi-day bootcamps" — with **"90-minute briefings" emphasised in bold gold** to spotlight short-format delivery — and a "Request a custom program" CTA
 
 6. **Why Learn** (`#why`) — 4-card grid ("Training you can trust"): Real-world engineering, Proven research, Bilingual delivery, Active practitioner.
 
 7. **Skills** (`#skills`) — Six proficiency bars ("Evidence-based expertise", "levels rated honestly"), each with a plain-language level label that animates its width in on scroll:
    - AI & Automation → "Advanced"
    - Cybersecurity → "Strong Applied"
-   - Cloud & Azure → "Advanced · 7+ yrs"
+   - Cloud Computing → "Advanced · 7+ yrs"
    - Incident Management → "Advanced"
    - Leadership & Training → "Strong Applied"
    - Technical Writing & Research → "Applied"
@@ -88,7 +89,7 @@ Nav order: **Home · About · Experience · Training · Skills · Blog · Contac
     - Required browser validation, hCaptcha protection, accessible success/error messages
     - Visible `<label>` above every input
 
-10. **Footer** — Brand "KiMZ.Dev", Arabic tagline, social SVG icons (YouTube, Instagram, LinkedIn, Email), copyright ("© 2026 KiMZ.Dev · Karim Khidr · Privacy"), and the employer disclaimer.
+10. **Footer** — Brand "KiMZ.Dev", Arabic tagline, an **"Explore" nav column that mirrors the header** (Home · About · Experience · Training · Skills · Blog · Contact), social SVG icons (YouTube, Instagram, LinkedIn, Email), copyright ("© 2026 KiMZ.Dev · Karim Khidr · Privacy"), and the employer disclaimer.
 
 > **Retired sections:** the earlier standalone **Projects** grid and the on-homepage **Blog preview** section have been removed — Projects is gone, and the Blog now lives on its own page reached from the navbar and footer.
 
@@ -97,10 +98,11 @@ Nav order: **Home · About · Experience · Training · Skills · Blog · Contac
 - Language toggle button in navbar (no inline handlers — `addEventListener` only)
 - Stores preference in `localStorage` key `kimz-lang`
 - All translatable elements have `data-i18n="section.key"` attributes
+- **Icon-/markup-safe translation** — the homepage engine applies text via `textContent`, so any translated element that also holds child markup wraps its text in an inner `<span data-i18n>` with the markup as a sibling: e.g. the hero CTAs (SVG arrow/play icon preserved) and the training footer's emphasised run (one `data-i18n` key per text segment so the inline `<strong>` survives the language swap)
 - Full EN and AR translation objects in JavaScript
 - AR mode: sets `document.documentElement.lang` and `document.documentElement.dir`
 - Dropdown options translated on language switch
-- Translations cover: navbar, hero (copy, meta chips, "At a glance" stats), about, experience timeline, training cards, why-learn, skills, pathways, contact (incl. dropdown options), footer (including disclaimer); subpage nav/footer chrome is bilingual via `js/clark.js`
+- Translations cover: navbar, hero (copy, meta chips, "At a glance" stats), about, experience timeline (role titles, notes and the "Professional Skills" label), training cards, why-learn, skills, pathways, contact (incl. dropdown options), footer (Explore nav + disclaimer); subpage nav/footer chrome is bilingual via `js/clark.js`
 
 ### Accessibility (WCAG 2.1/2.2 AA principles)
 
@@ -109,9 +111,9 @@ Nav order: **Home · About · Experience · Training · Skills · Blog · Contac
 - **`prefers-reduced-motion`** disables transitions/animations, halts the hero ember canvas, and reveals scroll-in content immediately
 - **Progressive enhancement** — `.js` class on `<html>`; scroll-reveal and count-up effects only apply when JS loads (content is fully visible without JS)
 - **No inline event handlers** — all interactions via `addEventListener` (`js/kimz.js` on the homepage, `js/clark.js` on subpages)
-- **Mobile nav** — SVG hamburger/close icons, `aria-expanded`, `aria-controls`, `aria-hidden`; Escape closes nav and returns focus
+- **Responsive nav semantics** — SVG hamburger/close icons, `aria-expanded`, `aria-controls`; `aria-hidden` reflects the collapsed **mobile** panel's open/closed state and is **removed on desktop** (menu always visible), kept correct across viewport resizes via `matchMedia`; Escape closes nav and returns focus
 - **Decorative layers** — hero canvas, glow blobs and grid overlay are `aria-hidden`
-- **Reveal-on-scroll** — `.reveal` elements fade/slide in via IntersectionObserver, with a no-JS fallback that keeps them visible
+- **Reveal-on-scroll** — `.reveal` elements fade/slide in via IntersectionObserver, with a **`<noscript>` fallback** that forces `.reveal` content and skill-bar widths visible when JavaScript is disabled
 - **Visible labels** on all form inputs
 - **Semantic HTML** — `<main>`, `<nav>`, `<section>`, `<footer>` landmark regions
 
