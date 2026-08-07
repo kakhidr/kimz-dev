@@ -134,7 +134,7 @@ Nav order: **Home · About · Experience · Training · Skills · Blog · Contac
 
 - **Content-Security-Policy** in `staticwebapp.config.json`: `default-src 'self'` with explicit allowances only for the runtime dependencies — Google Fonts (`style-src`/`font-src`), the Web3Forms API (`connect-src`/`form-action`), and hCaptcha (`script-src`/`frame-src`/`connect-src`); `object-src`, `base-uri` and `frame-ancestors` locked to `'none'`
 - **Security headers:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and a `Permissions-Policy` disabling `camera`, `microphone`, `geolocation`, `payment` and `usb`
-- **`/*.md` returns 404** so repository source docs (README, PROMPT, CHANGELOG) are never served from the live site
+- **`/*.md` is rewritten to the branded `404.html` page** so repository source docs (README, PROMPT, CHANGELOG) are never served from the live site — the request resolves to the 404 page rather than the document body
 - **Least-privilege CI:** both GitHub Actions workflows declare `permissions: contents: read` — no write token in the deploy or quality pipelines
 
 ### Animations & Interactions
