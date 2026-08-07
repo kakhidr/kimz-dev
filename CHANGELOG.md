@@ -9,7 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [3.6.9] — 2026-08-07
 
 ### Security
-- **`/*.md` no longer serves repository docs.** The routing rule previously returned a `404` *status* for `.md` URLs, but Azure Static Web Apps still transmitted the file body — so `curl`-ing `PROMPT.md` / `README.md` / `CHANGELOG.md` still downloaded the full content. The rule now rewrites `/*.md` to the branded `404.html` page (keeping the `404` status), so the document body is never sent. Low severity (the repository is public, so these docs are already readable on GitHub), but it aligns the live behaviour with the documented `/*.md → 404` hardening.
+- **`/*.md` no longer serves repository docs.** The routing rule previously returned a `404` *status* for `.md` URLs, but Azure Static Web Apps still transmitted the file body — so `curl`-ing `PROMPT.md` / `README.md` / `CHANGELOG.md` still downloaded the full content. `/*.md` now **rewrites to the branded `404.html` page**, so the document body is never sent — the request resolves to the 404 page, consistent with the site's existing navigation fallback. Low severity (the repository is public, so these docs are already readable on GitHub), but it closes the gap between the live behaviour and the documented `/*.md → 404` hardening.
 
 ---
 
