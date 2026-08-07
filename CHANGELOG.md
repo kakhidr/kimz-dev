@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.6.4] — 2026-08-07
+
+### Fixed
+- **Contact heading spacing.** The "CONTACT" eyebrow badge sat directly against the "Let's build your next programme" heading because the contact section uses the `.contact-aside` wrapper, which — unlike the shared `.section-head` — had no bottom margin on its eyebrow. Added `.contact-aside .eyebrow{margin-bottom:1rem}` so the spacing now matches the other section headers. (Closes #6)
+
+---
+
 ## [3.6.3] — 2026-08-06
 
 ### Fixed
