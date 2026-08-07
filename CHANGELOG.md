@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.6.5] — 2026-08-07
+
+### Fixed
+- **Footer navigation now matches the header.** The footer "Explore" list was missing the **Home** link that the header navigation has, making the two inconsistent. Added a `Home` link (`#home`, bilingual via the existing `nav.home` key) at the top of the footer nav so both menus list the same sections in the same order. (Closes #7)
+
+---
+
 ## [3.6.4] — 2026-08-07
 
 ### Fixed
