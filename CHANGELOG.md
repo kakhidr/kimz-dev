@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.6.6] — 2026-08-07
+
+### Changed
+- **Renamed "Cloud & Azure" to "Cloud Computing".** Updated the hero positioning chip and the Skills bar (English and Arabic — now "الحوسبة السحابية") so the competency reads as the broader, less product-specific "Cloud Computing" in both places. (Closes #8)
+
+---
+
 ## [3.6.5] — 2026-08-07
 
 ### Fixed
