@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.6.8] — 2026-08-07
+
+### Documentation
+- **Synced `PROMPT.md` to the current site (build spec bumped to v2.5).** Captured everything shipped since v2.4: the bilingual **Experience timeline** (role titles, notes and the "Professional Skills" label) and the **icon-/markup-safe i18n pattern** (translated labels beside an inline SVG, and mid-sentence emphasis, wrap each text run in its own `data-i18n` span so child markup survives the `textContent` swap); the **responsive nav `aria-hidden`** (removed on desktop, applied only to the collapsed mobile panel) and the **`<noscript>` fallback** for no-JS visibility; the **"Cloud & Azure" → "Cloud Computing"** rename (hero chip + skills bar); the footer **"Explore" nav column mirroring the header**; and the **emphasised "90-minute briefings"** short-format line.
+
+---
+
 ## [3.6.7] — 2026-08-07
 
 ### Changed
