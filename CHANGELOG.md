@@ -6,6 +6,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [3.6.7] — 2026-08-07
+
+### Changed
+- **Emphasized short-format delivery.** In the training section footer, "90-minute briefings" is now bold and gold-highlighted to draw attention to the availability of short-format sessions (alongside multi-day bootcamps). The sentence is split into three `data-i18n` spans so the `<strong>` survives the language engine's per-element `textContent` swap, keeping the emphasis intact in both English and Arabic. (Closes #9)
+
+---
+
 ## [3.6.6] — 2026-08-07
 
 ### Changed
